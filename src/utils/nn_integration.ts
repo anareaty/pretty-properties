@@ -66,12 +66,12 @@ export const registerNNEvents = (plugin: PrettyPropertiesPlugin) => {
     let nnApi = getNNApi(plugin)
     if (!nnApi) return
 
-    plugin.registerEvent(nnApi.on("property-changed", async (data: { nodeId: string, metadata: PropertyMetadata | null }) => {
-        await setPPcolorsFromNN(data, nnApi, plugin)
+    plugin.registerEvent(nnApi.on("property-changed", (data: { nodeId: string, metadata: PropertyMetadata | null }) => {
+        void setPPcolorsFromNN(data, nnApi, plugin)
     }))
 
-    plugin.registerEvent(nnApi.on("tag-changed", async (data: { tag: string, metadata: TagMetadata | null }) => {
-        await setPPcolorsFromNN(data, nnApi, plugin)
+    plugin.registerEvent(nnApi.on("tag-changed", (data: { tag: string, metadata: TagMetadata | null }) => {
+        void setPPcolorsFromNN(data, nnApi, plugin)
     }))
 }
 
@@ -316,7 +316,7 @@ export const exportColorsToNN = async (plugin: PrettyPropertiesPlugin) => {
         let propObj = propertyColors[propName]!
         let propValues = Object.keys(propObj)
 
-        for await (let propVal of propValues) {
+        for (let propVal of propValues) {
             let colorSettingsObj = propObj[propVal]!
             if (colors.find(c => c == colorSettingsObj.pillColor) && (colorSettingsObj.textColor == "default" || !colorSettingsObj.textColor)) {
             colorSettingsObj.textColor = colorSettingsObj.pillColor
@@ -350,14 +350,14 @@ export const importColorsFromNN = async (plugin: PrettyPropertiesPlugin, nn: NNP
     let tagIds = new Set(tagColorsIds.concat(tagBackgroundColorsIds))
     let propertyIds = new Set(propertyColorsIds.concat(propertyBackgroundColorsIds))
 
-    for await (let nodeId of propertyIds) {
+    for (let nodeId of propertyIds) {
         let color = propertyColors[nodeId]
         let backgroundColor = propertyBackgroundColors[nodeId]
         let data = { nodeId, metadata: {color, backgroundColor} }
         await setPPcolorsFromNN(data, nnApi, plugin)
     }
 
-    for await (let tag of tagIds) {
+    for (let tag of tagIds) {
         let color = tagColors[tag]
         let backgroundColor = tagBackgroundColors[tag]
         let data = { tag, metadata: {color, backgroundColor} }
