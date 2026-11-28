@@ -38,7 +38,7 @@ export const propertyColorSaveCallback = async (
     }
 
     if (!setFromNN) {
-        setNotebookNavigatorColors(pillColorSettings, propName, propVal, plugin)
+        void setNotebookNavigatorColors(pillColorSettings, propName, propVal, plugin)
     }
     
     

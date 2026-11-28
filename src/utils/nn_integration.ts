@@ -8,9 +8,11 @@ import type { NotebookNavigatorAPI, PropertyMetadata, TagMetadata } from '../../
 import { propertyColorSaveCallback } from "src/menus/selectColorMenus";
 import { getPropertyType } from "./propertyUtils";
 import { Plugins } from "@obsidian-typings/obsidian-public-latest";
+import { i18n } from "src/localization/localization";
 
-interface NNPlugin extends Plugin {
-    api: NotebookNavigatorAPI
+export interface NNPlugin extends Plugin {
+    api: NotebookNavigatorAPI,
+    settings: Record<string, unknown>
 }
 
 
@@ -64,12 +66,12 @@ export const registerNNEvents = (plugin: PrettyPropertiesPlugin) => {
     let nnApi = getNNApi(plugin)
     if (!nnApi) return
 
-    plugin.registerEvent(nnApi.on("property-changed", (data: { nodeId: string, metadata: PropertyMetadata | null }) => {
-        void setPPcolorsFromNN(data, nnApi, plugin)
+    plugin.registerEvent(nnApi.on("property-changed", async (data: { nodeId: string, metadata: PropertyMetadata | null }) => {
+        await setPPcolorsFromNN(data, nnApi, plugin)
     }))
 
-    plugin.registerEvent(nnApi.on("tag-changed", (data: { tag: string, metadata: TagMetadata | null }) => {
-        void setPPcolorsFromNN(data, nnApi, plugin)
+    plugin.registerEvent(nnApi.on("tag-changed", async (data: { tag: string, metadata: TagMetadata | null }) => {
+        await setPPcolorsFromNN(data, nnApi, plugin)
     }))
 }
 
@@ -83,6 +85,8 @@ const setPPcolorsFromNN = async (
     nnApi: NotebookNavigatorAPI, 
     plugin: PrettyPropertiesPlugin
 ) => {
+
+    
 
     if (!plugin.settings.enableSetPPColorsFromNN) return
 
@@ -160,7 +164,7 @@ const setPPcolorsFromNN = async (
 
 
 
-export const setNotebookNavigatorColors = (
+export const setNotebookNavigatorColors = async (
     pillColorSettings: PillColorSettings,
     propName: string, 
     propVal: string, 
@@ -174,14 +178,14 @@ export const setNotebookNavigatorColors = (
     let pillColor = pillColorSettings["pillColor"]
     let textColor = pillColorSettings["textColor"]
 
-    setNotebookNavigatorColor(pillColor, propName, propVal, "pillColor", nnApi)
-    setNotebookNavigatorColor(textColor, propName, propVal, "textColor", nnApi)
+    await setNotebookNavigatorColor(pillColor, propName, propVal, "pillColor", nnApi)
+    await setNotebookNavigatorColor(textColor, propName, propVal, "textColor", nnApi)
 }
 
 
 
 
-export const setNotebookNavigatorColor = (
+export const setNotebookNavigatorColor = async (
     color: string | HSL | undefined, 
     propName: string, 
     propVal: string, 
@@ -205,13 +209,13 @@ export const setNotebookNavigatorColor = (
 
   if (typeof color == "string" && themeColors.find(c => c == color)) {
     if (colorType == "pillColor") {
-      meta.backgroundColor = "rgba(var(--color-" + color + "-rgb), 0.25)"
+      meta.backgroundColor = "rgba(var(--color-" + color + "-rgb), 0.15)"
     } else if (colorType == "textColor") {
       meta.color = "rgba(var(--color-" + color + "-rgb), 1)"
     }
   } else if (color == "accent") {
     if (colorType == "pillColor") {
-      meta.backgroundColor = "hsla(var(--interactive-accent-hsl), 0.25)"
+      meta.backgroundColor = "hsla(var(--interactive-accent-hsl), 0.15)"
     } else if (colorType == "textColor") {
       meta.color = "var(--text-accent)"
     }
@@ -235,16 +239,16 @@ export const setNotebookNavigatorColor = (
     }
   }
 
-  if (propName == "tags") {
-    void nnApi.metadata.setTagMeta(propVal, meta)
-  } else {
+    if (propName == "tags") {
+    await nnApi.metadata.setTagMeta(propVal, meta)
+    } 
 
     let propId = nnApi.propertyNodes.buildValue(propName, propVal)
     if (propId) {
-        void nnApi.metadata.setPropertyMeta(propId, meta)
+        await nnApi.metadata.setPropertyMeta(propId, meta)
     }
     
-  }
+  
 }
 
 
@@ -295,4 +299,70 @@ const convertHexToHSL = (hex: string): HSL | undefined => {
     h = Math.round(360 * h);
 
     return { h, s, l }
+}
+
+
+
+
+
+
+
+export const exportColorsToNN = async (plugin: PrettyPropertiesPlugin) => {
+    let colors = ["red", "orange", "yellow", "green", "cyan", "blue", "purple", "pink", "accent"]
+    let propertyColors = plugin.settings.propertyColors
+    let coloredProps = Object.keys(propertyColors)
+
+    for (let propName of coloredProps) {
+        let propObj = propertyColors[propName]!
+        let propValues = Object.keys(propObj)
+
+        for await (let propVal of propValues) {
+            let colorSettingsObj = propObj[propVal]!
+            if (colors.find(c => c == colorSettingsObj.pillColor) && (colorSettingsObj.textColor == "default" || !colorSettingsObj.textColor)) {
+            colorSettingsObj.textColor = colorSettingsObj.pillColor
+            }
+            await setNotebookNavigatorColors(colorSettingsObj, propName, propVal, plugin)
+        } 
+    }
+
+    new Notice(i18n.t("ALL_COLORS_EXPORTED"))
+}
+
+
+
+
+
+export const importColorsFromNN = async (plugin: PrettyPropertiesPlugin, nn: NNPlugin) => {
+
+    let nnApi = getNNApi(plugin)
+    if (!nnApi) return
+
+    let propertyColors = nn.settings.propertyColors as Record<string, string>
+    let propertyBackgroundColors = nn.settings.propertyBackgroundColors as Record<string, string>
+    let tagColors = nn.settings.tagColors as Record<string, string>
+    let tagBackgroundColors = nn.settings.tagBackgroundColors as Record<string, string>
+
+    let propertyColorsIds = Object.keys(propertyColors)
+    let propertyBackgroundColorsIds = Object.keys(propertyBackgroundColors)
+    let tagColorsIds = Object.keys(tagColors)
+    let tagBackgroundColorsIds = Object.keys(tagBackgroundColors)
+
+    let tagIds = new Set(tagColorsIds.concat(tagBackgroundColorsIds))
+    let propertyIds = new Set(propertyColorsIds.concat(propertyBackgroundColorsIds))
+
+    for await (let nodeId of propertyIds) {
+        let color = propertyColors[nodeId]
+        let backgroundColor = propertyBackgroundColors[nodeId]
+        let data = { nodeId, metadata: {color, backgroundColor} }
+        await setPPcolorsFromNN(data, nnApi, plugin)
+    }
+
+    for await (let tag of tagIds) {
+        let color = tagColors[tag]
+        let backgroundColor = tagBackgroundColors[tag]
+        let data = { tag, metadata: {color, backgroundColor} }
+        await setPPcolorsFromNN(data, nnApi, plugin)
+    }
+
+    new Notice(i18n.t("ALL_COLORS_IMPORTED"))
 }

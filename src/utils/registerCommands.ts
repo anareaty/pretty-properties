@@ -13,6 +13,7 @@ import { LocalImageSuggestModal } from "src/modals/localImageSuggestModal";
 import { EmojiSuggestModal } from "src/modals/emojiSuggestModal";
 import { BannerSuggestModal } from "src/modals/bannerSuggestModal";
 import { generateRandomGradient } from "src/modals/gradientModal";
+import { exportColorsToNN, importColorsFromNN, NNPlugin } from "./nn_integration";
 
 
 
@@ -337,21 +338,45 @@ export function registerCommands(plugin: PrettyPropertiesPlugin) {
 
 
 
-
-
-
-
-
-
-
-
-
     plugin.addCommand({
         id: "insert-emoji",
         name: i18n.t("INSERT_EMOJI"),
         editorCallback: (editor: Editor, view: MarkdownView | MarkdownFileInfo) => {
             new EmojiSuggestModal(plugin.app, plugin, editor).open()
         },
+    })
+
+
+
+    plugin.addCommand({
+        id: "export-colors-to-nn",
+        name: i18n.t("EXPORT_COLORS_TO_NN"),
+        checkCallback: (checking: boolean) => {
+          let nn = plugin.app.plugins.getPlugin("notebook-navigator")
+          if (nn) {
+            if (!checking) {
+              void exportColorsToNN(plugin)
+            }
+            return true;
+          }
+          return false;
+        }
+    })
+
+
+    plugin.addCommand({
+        id: "import colors-from-nn",
+        name: i18n.t("IMPORT_COLORS_FROM_NN"),
+        checkCallback: (checking: boolean) => {
+          let nn = plugin.app.plugins.getPlugin("notebook-navigator") as NNPlugin | undefined
+          if (nn) {
+            if (!checking) {
+              void importColorsFromNN(plugin, nn)
+            }
+            return true;
+          }
+          return false;
+        }
     })
 
 

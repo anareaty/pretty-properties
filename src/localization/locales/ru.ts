@@ -289,4 +289,8 @@ export default {
   ALLOW_PROGRESS_BARS_IT_TEXT_PROPS: 'Разрешить полосы прогресса для текстовых свойств',
   START_TYPING_TO_SEE_MORE_RESULTS: "Начните печатать чтобы увидеть больше результатов...",
   SHOW_FORMATTINGS_FOR_EMPTY_PROPERTIES: "Показывать форматирование для пустых свойств",
+  EXPORT_COLORS_TO_NN: "Экспортировать все цвета свойств из Pretty Properties в Notebook Navigator",
+  IMPORT_COLORS_FROM_NN: "Импортировать все цвета свойств из Notebook Navigator в Pretty Properties",
+  ALL_COLORS_EXPORTED: "Все цвета экспортированы",
+  ALL_COLORS_IMPORTED: "Все цвета импортированы",
 };

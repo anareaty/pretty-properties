@@ -279,4 +279,8 @@ export default {
   ALLOW_PROGRESS_BARS_IT_TEXT_PROPS: 'Allow progress bars for text properties',
   START_TYPING_TO_SEE_MORE_RESULTS: "Start typing to see more results...",
   SHOW_FORMATTINGS_FOR_EMPTY_PROPERTIES: "Show formattings for empty properties",
+  EXPORT_COLORS_TO_NN: "Export all property colors from Pretty Properties to Notebook Navigator",
+  IMPORT_COLORS_FROM_NN: "Import all property colors from Notebook Navigator to Pretty Properties",
+  ALL_COLORS_EXPORTED: "All colors exported",
+  ALL_COLORS_IMPORTED: "All colors imported",
 };
