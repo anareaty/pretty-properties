@@ -560,7 +560,7 @@ const renderImageButtons = (bannerPropVal: unknown, iconPropVal:unknown, hasCove
   
       if (!bannerPropVal && plugin.settings.enableBanner && plugin.settings.bannerProperty) {
         let addBannerButton = buttonsRow.createEl("button")
-        setIcon(addBannerButton, "image-plus")
+        setIcon(addBannerButton, "plus-square")
         addBannerButton.append(i18n.t("BANNER"))
 
 
@@ -584,7 +584,7 @@ const renderImageButtons = (bannerPropVal: unknown, iconPropVal:unknown, hasCove
       if (!iconPropVal && plugin.settings.enableIcon && plugin.settings.iconProperty) {
         let addIconButton = buttonsRow.createEl("button")
 
-        setIcon(addIconButton, "image-plus")
+        setIcon(addIconButton, "smile-plus")
         addIconButton.append(i18n.t("ICON"))
 
   
