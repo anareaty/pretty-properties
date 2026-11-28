@@ -277,6 +277,15 @@ export const showFormatSettingsTab = (settingTab: PPSettingTab) => {
             }));
     }
 
+
+
+
+
+
+
+
+    
+
     
 
 
@@ -292,6 +301,18 @@ export const showFormatSettingsTab = (settingTab: PPSettingTab) => {
 		text: "README",
 		href: "https://github.com/anareaty/pretty-properties/blob/master/README.md",
 	});
+
+
+    new Setting(containerEl)
+    .setName(i18n.t("SHOW_FORMATTINGS_FOR_EMPTY_PROPERTIES"))
+    .addToggle(toggle => toggle
+        .setValue(plugin.settings.showFormattingsForEmptyProperties)
+        .onChange(async (value) => {
+            plugin.settings.showFormattingsForEmptyProperties = value
+            await plugin.saveSettings();
+            settingTab.display();
+            updateAllProperties(plugin);
+        }));
 
 
 
