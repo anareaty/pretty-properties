@@ -4,7 +4,6 @@
 
 /* BANNERS */
 
-
 .hover-popover {
   --banner-height: var(--banner-height-popover);
   --pp-icon-top-margin: var(--pp-icon-top-margin-popover);
@@ -31,11 +30,6 @@
 }
 
 
-
-
-
-
-
 .pp-banner img {
     width: 100%;
     max-width: 100%;
@@ -54,16 +48,12 @@
   background-color: var(--pp-banner-color);
   mask-image: var(--banner-fading);
 	-webkit-mask-image: var(--banner-fading);
- 
 }
 
 
 .pp-banner-image {
   object-position: var(--banner-position);
 }
-
-
-
 
 
 .pp-image-gradient {
@@ -73,12 +63,6 @@
   mask-image: var(--banner-fading);
 	-webkit-mask-image: var(--banner-fading);
 }
-
-
-
-
-
-
 
 
 .has-banner > .markdown-source-view > .cm-editor > .cm-scroller > .cm-sizer,
@@ -109,18 +93,13 @@
 
 
 
-
 .has-icon > .markdown-source-view > .cm-editor > .cm-scroller > .cm-sizer,
 .has-icon > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer,
 .popover.has-icon > .markdown-embed > .markdown-embed-content > .markdown-source-view > .cm-editor > .cm-scroller > .cm-sizer,
 .popover.has-icon > .markdown-embed > .markdown-embed-content > .markdown-preview-view > .markdown-preview-sizer
-
 {
   margin-top: calc(var(--pp-icon-size) + var(--pp-icon-top-margin-wb) + var(--pp-icon-gap));
-
 }
-
-
 
 
 .has-banner.has-icon > .markdown-source-view > .cm-editor > .cm-scroller > .cm-sizer,
@@ -133,12 +112,10 @@
 }
 
 
-
 .is-phone .mod-root .workspace-leaf-content .has-banner.has-icon > .markdown-source-view > .cm-editor > .cm-scroller > .cm-sizer,
 .is-phone .mod-root .workspace-leaf-content .has-banner.has-icon > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer {
   margin-top: var(--pp-banner-icon-top-spacing-phone, var(--pp-banner-icon-top-spacing));
 }
-
 
 
 .has-banner > .markdown-source-view > .cm-editor > .cm-scroller .pp-icon,
@@ -214,23 +191,13 @@
     right: 0;
     overflow-x: clip;
     overflow-y: visible;
-
 }
-
-
-
 
 
 .has-banner.has-icon > .markdown-source-view > .cm-editor > .cm-scroller > .icon-wrapper,
 .has-banner.has-icon > .markdown-reading-view > .markdown-preview-view > .icon-wrapper {
   top: 0px;
 }
-
-
-
-
-
-
 
 
 
@@ -263,11 +230,6 @@
 }
 
 
-
-
-
-
-
 .pp-icon img,
 .pp-icon svg,
 .pp-icon .pp-text-icon {
@@ -290,12 +252,6 @@
 .theme-dark .title-icon-wrapper .pp-icon-image {
   color: var(--pp-icon-color-dark);
 }
-
-
-
-
-
-
 
 
 
@@ -324,7 +280,7 @@
 
 
 
-/* SIDE IMAGES*/
+/* COVERS */
 
 body.is-mobile .pp-cover {
   --cover-max-height-top-bottom: var(--cover-max-height-mobile);
@@ -640,8 +596,6 @@ body.is-mobile .pp-cover {
 
 /* PROGRESS */
 
-
-
 .markdown-preview-view progress.metadata-progress, 
 .markdown-source-view.is-live-preview progress.metadata-progress {
   width: 150px;
@@ -651,9 +605,6 @@ body.is-mobile .pp-cover {
   margin-bottom: auto;
   max-width: 100%;
 }
-
-
-
 
 
 .metadata-progress-wrapper {
@@ -672,21 +623,21 @@ body.is-mobile .pp-cover {
 }
 
 
-
-
-
-
-
-/*
-.pp-banner .image-resize-container {
-  width: 100% !important;
-
+.metadata-circle-progress {
+  height: calc(100% - 2px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  --color-progress: var(--color-accent-1);
+  --color-progress-completed: var(--color-accent);
+  --color-progress-background: var(--background-primary);
 }
 
-.pp-banner .image-resize-container img {
-  width: 100% !important;
+.pp-progress-label {
+  white-space: nowrap;
 }
-*/
+
+
+
 
 
 /* SUGGESTERS */
@@ -696,25 +647,12 @@ body.is-mobile .pp-cover {
 }
 
 
-/*
-.image-captions-enabled .image-suggestion-item .internal-embed.image-embed[alt] {
-  display: block !important;
-  width: 100%;
-}
-  */
-
 .image-suggestion-item.banner img {
   width: 100%;
   height: 130px;
   object-fit: cover;
   margin: 0;
 }
-
-
-
-
-
-
 
 
 .image-suggestion-item.cover {
@@ -737,13 +675,6 @@ body.is-mobile .pp-cover {
 }
 
 
-
-
-
-
-
-
-
 .image-suggestion-item.icon {
   height: calc(var(--pp-icon-size) + 35px);
   width: calc(var(--pp-icon-size) + 24px);
@@ -763,13 +694,6 @@ body.is-mobile .pp-cover {
   object-fit: contain;
   margin: 0;
 }
-
-
-
-
-
-
-
 
 
 .image-suggestion-item.svg-icon,
@@ -794,8 +718,6 @@ body.is-mobile .pp-cover {
 }
 
 
-
-
 .image-suggestion-item.emoji-icon {
   container-type: inline-size;
 }
@@ -812,7 +734,7 @@ body.is-mobile .pp-cover {
 
 
 
-
+/* BASES */
 
 
 .bases-cards-property .metadata-progress,
@@ -842,9 +764,32 @@ body.is-mobile .pp-cover {
 }
 
 
+.bases-table-cell a.tag,
+.bases-cards-line a.tag,
+.bases-kanban-card-line a.tag {
+  font-size: 1em;
+}
+
+.bases-table-cell, .metadata-container {
+  --tag-padding-y: 0;
+}
+
+.metadata-property-value[data-property-type="tags"] .multi-select-pill {
+    line-height: normal;
+}
 
 
+.bases-table-container.mod-multiline .value-list-container {
+    display: inline-flex;
+    align-self: flex-start;
+    flex-wrap: wrap;
+    gap: var(--size-2-3) 0;
+}
 
+
+.value-list-gap {
+  width: 6px;
+}
 
 
 
@@ -861,8 +806,6 @@ body.is-mobile .pp-cover {
 
     line-height: normal;
 }
-
-
 
 
 .prompt-setting,
@@ -890,21 +833,49 @@ body.is-mobile .pp-cover {
   width: 100%;
 	}
 
+.setting-group .setting-item.pp-settings-tabs {
+  padding: 10px 5px;
 
-
-
-
-
-
-.metadata-circle-progress {
-  height: calc(100% - 2px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  --color-progress: var(--color-accent-1);
-  --color-progress-completed: var(--color-accent);
-  --color-progress-background: var(--background-primary);
- 
 }
+
+.pp-settings-tabs {
+  border-bottom: 1px solid var(--background-modifier-border);
+  overflow-x: scroll;
+  white-space: nowrap;
+  margin-bottom: 16px;
+  padding: 0;
+
+}
+
+.pp-settings-tabs .setting-item-control {
+  justify-content: center;
+}
+
+.pp-settings-tabs  .setting-item-info {
+  display: none;
+}
+
+button.pp-settings-tab {
+  border: none;
+  box-shadow: none;
+}
+
+
+button.pp-settings-tab-selected {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+
+button.pp-settings-tab:not(.pp-settings-tab-selected):hover {
+    background-color: var(--interactive-hover);
+}
+
+
+
+
+
+
 
 
 
@@ -972,10 +943,6 @@ body {
 
 /* Date colors */
 
-
-
-
-
 .metadata-property-value[data-relative-date="past"] .custom-date,
 .bases-cards-line[data-relative-date="past"] .custom-date,
 .bases-kanban-card-line[data-relative-date="past"] .custom-date,
@@ -1038,10 +1005,6 @@ body {
 }
 
 
-
-
-
-
 .metadata-property-value:not(.has-custom-date) .custom-date {
   display: none;
 }
@@ -1052,43 +1015,6 @@ body {
 
 
 
-.setting-group .setting-item.pp-settings-tabs {
-  padding: 10px 5px;
-
-}
-
-.pp-settings-tabs {
-  border-bottom: 1px solid var(--background-modifier-border);
-  overflow-x: scroll;
-  white-space: nowrap;
-  margin-bottom: 16px;
-  padding: 0;
-
-}
-
-.pp-settings-tabs .setting-item-control {
-  justify-content: center;
-}
-
-.pp-settings-tabs  .setting-item-info {
-  display: none;
-}
-
-button.pp-settings-tab {
-  border: none;
-  box-shadow: none;
-}
-
-
-button.pp-settings-tab-selected {
-  background-color: var(--interactive-accent);
-  color: var(--text-on-accent);
-}
-
-
-button.pp-settings-tab:not(.pp-settings-tab-selected):hover {
-    background-color: var(--interactive-hover);
-}
 
 
 
@@ -1098,6 +1024,7 @@ button.pp-settings-tab:not(.pp-settings-tab-selected):hover {
 
 
 
+/* COLOR MENU */
 
 .menu-item-custom-color svg {
   background: conic-gradient(
@@ -1117,8 +1044,6 @@ button.pp-settings-tab:not(.pp-settings-tab-selected):hover {
 .color-picker-modal {
   width: fit-content;
 }
-
-
 
 
 .color-picker-opacity-modal .setting-item-info,
@@ -1150,38 +1075,12 @@ button.pp-settings-tab:not(.pp-settings-tab-selected):hover {
 
 
 
-.bases-table-cell a.tag,
-.bases-cards-line a.tag,
-.bases-kanban-card-line a.tag {
-  font-size: 1em;
-}
 
 
 
 
-.bases-table-cell, .metadata-container {
-  --tag-padding-y: 0;
-}
 
 
-
-
-.metadata-property-value[data-property-type="tags"] .multi-select-pill {
-    line-height: normal;
-}
-
-
-.bases-table-container.mod-multiline .value-list-container {
-    display: inline-flex;
-    align-self: flex-start;
-    flex-wrap: wrap;
-    gap: var(--size-2-3) 0;
-}
-
-
-.value-list-gap {
-  width: 6px;
-}
 
 
 
@@ -1204,15 +1103,10 @@ a.tag.colored {
 }
 
 
-
-
-
-
 .cm-hashtag-inner.transparent-color,
 a.tag.transparent-color {
   --tag-background:  transparent;
   --tag-background-hover:  transparent;
-
 }
 
 
@@ -1239,17 +1133,15 @@ a.tag.transparent-color {
   --pill-radius: 1em;
 }
 
-
-/* Hide properties */
-/* We need to use more complex styles instead of just 'display: none' so the property can be revealed when selected by keyboard navigation. */
-
-
-
 /* When shown show more faded then non hidden.*/
 .pp-property-hidden,
 .is-empty.pp-property-hidden-when-empty {
   opacity: 0.5
 }
+
+
+/* Hide properties */
+/* We need to use more complex styles instead of just 'display: none' so the property can be revealed when selected by keyboard navigation. */
 
 
 /* Hide properties marked as hidden */
@@ -1279,7 +1171,6 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
 
 .hide-metadata-add-button .markdown-source-view .metadata-content:not(:focus-within) .metadata-add-button,
 .hide-metadata-add-button .markdown-preview-view .metadata-content:not(:focus-within) .metadata-add-button
-
 {
   position: absolute;
   width: 1px;
@@ -1292,12 +1183,9 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
 }
 
 
-/*
-.pp-formatted-value-overlay {
-	position: absolute;
-}
-*/
 
+
+/* Formattings */
 
 .has-property-formatting:not(:focus-within) .metadata-input-longtext,
 .has-property-formatting:not(:focus-within) .metadata-input-number,
@@ -1305,13 +1193,9 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
   font-size: 0;
 }
 
-
-
 .has-property-formatting:focus-within .pp-formatted-value-overlay  {
   display: none;
 }
-
-
 
 .pp-formatted-value-hidden {
 	opacity: 0;
@@ -1324,9 +1208,6 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
   display: inline-block;
 }
 
-
-
-
 .pp-formatted-value-overlay .metadata-progress-wrapper{
   display: inline-flex;
   padding-left: 0;
@@ -1337,17 +1218,10 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
   padding-right: 8px;
 }
 
-.pp-progress-label {
-  white-space: nowrap;
-}
 
 .pp-formatted-value-overlay {
   min-width: 100px;
 }
-
-
-
-
 
 .has-property-formatting:not(:focus-within) .metadata-input-longtext {
   font-size: 0;
@@ -1365,13 +1239,9 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
     min-height: fit-content;
 }
 
-
-
-
 .metadata-property-value .multi-select-pill.colored {
   --pill-border-width: var(--tag-border-width);
 }
-
 
 .multi-select-pill.colored,
 .metadata-property-value .multi-select-pill.colored,
@@ -1384,7 +1254,6 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
   --pill-background: var(--pp-bg);
   --pill-background-hover: var(--pp-bg-hov);
   --pill-border-width: var(--tag-border-width);
-
 }
 
 
@@ -1394,14 +1263,6 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
   --pill-background:  transparent;
   --pill-background-hover:  transparent;
 }
-
-
-
-
-
-
-
-
 
 .multi-select-pill:not(:hover, :focus, :focus-within) .multi-select-pill-remove-button svg {
   opacity:0.5;
@@ -1489,22 +1350,6 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
 }
 
 
-/*
-
-.colored-dates:is(.pp-pill-padding-all, .pp-pill-padding-colored, .pp-pill-padding-non-transparent) 
-  .metadata-property-value:not(.has-custom-date) .metadata-input.mod-date,
-.colored-dates:is(.pp-pill-padding-all, .pp-pill-padding-colored, .pp-pill-padding-non-transparent) 
-  .metadata-property-value:not(.has-custom-date) .metadata-input.mod-datetime {
-  margin: 0 8px;
-}
-
-*/
-
-
-
-
-
-
 .metadata-input-text.mod-datetime {
     padding-inline-end: 0;
 }
@@ -1557,11 +1402,6 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
 .pp-pill-padding-non-transparent .bases-kanban-card-line.colored {
   margin: 0 8px;
 }
-
-
-
-
-
 
 
 
@@ -1947,14 +1787,6 @@ button.cover-has-format {
   padding: 8px;
 }
 
-/*
-.pp-settings-list-inner-container {
-  border: 1px solid var(--background-modifier-border);
-  border-radius: 4px;
-  margin: 4px;
-  padding: 4px;
-}
-  */
 
 .pp-settings-list-inner-container > .setting-item:not(:first-child) {
   margin-left: 2em;
