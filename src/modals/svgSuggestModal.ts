@@ -1,4 +1,5 @@
-import { SuggestModal, TFile, getIcon, getIconIds, App, FrontMatterCache } from "obsidian";
+import { SuggestModal, TFile, getIcon, getIconIds, App, FrontMatterCache, setTooltip } from "obsidian";
+import { i18n } from "src/localization/localization";
 import PrettyPropertiesPlugin from "src/main";
 import { setNestedProperty } from "src/utils/propertyUtils";
 
@@ -13,6 +14,7 @@ export class SvgSuggestModal extends SuggestModal<string> {
         this.propName = plugin.settings.iconProperty;
         this.iconIds = getIconIds();
         this.plugin = plugin
+        this.setPlaceholder(i18n.t("START_TYPING_TO_SEE_MORE_RESULTS"))
     }
 
     getSuggestions(query: string): string[] {
@@ -20,11 +22,17 @@ export class SvgSuggestModal extends SuggestModal<string> {
             return val.toLowerCase().includes(query.toLowerCase());
         });
     }
-    renderSuggestion(id: string, el: Element) {
+    renderSuggestion(id: string, el: HTMLElement) {
         let svg = getIcon(id) || "";
         el.append(svg);
         el.classList.add("image-suggestion-item");
         el.classList.add("svg-icon");
+
+        if (this.plugin.settings.stripLucidePrefix) {
+            id = id.replace(/^lucide-/, "")
+        }
+
+        setTooltip(el, id, {delay: 100})
     }
     onChooseSuggestion(id: string) {
         if (id) {

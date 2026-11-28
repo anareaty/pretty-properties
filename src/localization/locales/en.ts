@@ -236,7 +236,6 @@ export default {
   SHOW_DEFAULT_COLORS: "Show default colors",
   SHOW_CUSTOM_COLORS: "Show custom colors",
   ADD_CUSTOM_COLOR: "Add custom color",
-
   SELECT_PROGRESS_SETTING: "Select properies to show progress bars",
   SELECT_SELECTION_BUTTON_SETTING: "Select text properties to show selection buttons",
   SELECT_SELECTION_BUTTON_DESC: "The button allows you to select from predefined options. For each property you can add several sets of options based on the note folder.",
@@ -248,14 +247,9 @@ export default {
   SET_ICON_BACKGROUND: "Set icon background",
   REMOVE_ICON_BACKGROUND: "Remove icon background",
   ICON_BACKGROUND_PROPERTY: "Icon background property",
-
-
-
   ADD_BANNER: "Add banner",
   ADD_COVER: "Add cover",
   ADD_ICON: "Add icon",
-
-
   SELECT_BANNER: "Select banner",
   COLOR: "Color",
   GRADIENT: "Gradient",
@@ -263,36 +257,26 @@ export default {
   RADIAL: "Radial",
   MESH: "Mesh",
   RANDOM: "Random",
-
-
   SET_BANNER_FADING: "Set banner fading",
   REMOVE_BANNER_FADING: "Remove banner fading",
-
-
   ANGLE: "Angle",
   OPACITY: "Opacity",
   SIZE: "Size",
   TYPE: "Type",
-
   ADD_COLOR: "Add color",
   RANDOMIZE: "Randomize",
   SAVE_GRADIENT: "Save gradient",
-
   RADIAL_GRADIENT_TYPE: "Radial gradient type",
   POSITION: "Position",
   CIRCLE_GRAD: "circle",
   ELLIPSE_GRAD: "ellipse",
-
   INNER_OUTER_RADIUS: "Inner / outer radius",
-
   ENABLE_IMAGE_TOP_BUTTONS: "Show image buttons on the top of the note",
-
-
   SET_RANDOM_GRADIENT: "Set random gradient banner for the current note",
   SET_RANDOM_LINEAR_GRADIENT: "Set random linear gradient banner for the current note",
   SET_RANDOM_RADIAL_GRADIENT: "Set random radial gradient banner for the current note",
   SET_RANDOM_MESH_GRADIENT: "Set random mesh gradient banner for the current note",
+  ALLOW_PROGRESS_BARS_IT_TEXT_PROPS: 'Allow progress bars for text properties',
 
-
-  ALLOW_PROGRESS_BARS_IT_TEXT_PROPS: 'Allow progress bars for text properties'
+  START_TYPING_TO_SEE_MORE_RESULTS: "Start typing to see more results...",
 };

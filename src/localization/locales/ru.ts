@@ -246,7 +246,6 @@ export default {
   SHOW_DEFAULT_COLORS: "Показать цвета по умолчанию",
   SHOW_CUSTOM_COLORS: "Показать свои цвета",
   ADD_CUSTOM_COLOR: "Добавить свой цвет",
-
   SELECT_PROGRESS_SETTING: "Выберите свойства, для которых будет отображаться полоса прогресса",
   SELECT_SELECTION_BUTTON_SETTING: "Выберите текстовые свойства, для которых будет отображаться кнопка выбора",
   SELECT_SELECTION_BUTTON_DESC: "Кнопка позволяет выбирать из нескольких заданных вариантов. Для каждого свойства вы можете добавить различные варианты выбора в зависимости от папки, где находится заметка.",
@@ -258,15 +257,9 @@ export default {
   SET_ICON_BACKGROUND: "Добавить фон иконки",
   REMOVE_ICON_BACKGROUND: "Отключить фон иконки",
   ICON_BACKGROUND_PROPERTY: "Свойство для фона иконки",
-
-
-
   BANNER: "Баннер",
   COVER: "Обложка",
   ICON: "Иконка",
-
-
-
   SELECT_BANNER: "Выбрать баннер",
   COLOR: "Цвет",
   GRADIENT: "Градиент",
@@ -274,42 +267,26 @@ export default {
   RADIAL: "Радиальный",
   MESH: "Сетчатый",
   RANDOM: "Случайный",
-
-
-
   SET_BANNER_FADING: "Добавить выцветание баннера",
   REMOVE_BANNER_FADING: "Убрать выцветание баннера",
-
-
   ANGLE: "Угол",
   OPACITY: "Непрозрачность",
   SIZE: "Размер",
   TYPE: "Тип",
-
   ADD_COLOR: "Добавить цвет",
   RANDOMIZE: "Случайно",
   SAVE_GRADIENT: "Сохранить градиент",
-
   RADIAL_GRADIENT_TYPE: "Тип радиального градиента",
   POSITION: "Положение",
   CIRCLE_GRAD: "круг",
   ELLIPSE_GRAD: "эллипс",
-
   INNER_OUTER_RADIUS: "Внутренний / внешний радиус",
-
   ENABLE_IMAGE_TOP_BUTTONS: "Показывать кнопки для добавления изображений вверху заметки",
-
-
-
   SET_RANDOM_GRADIENT: "Установить случайный градиент в качестве баннера для текущей заметки",
   SET_RANDOM_LINEAR_GRADIENT: "Установить случайный линейный градиент в качестве баннера для текущей заметки",
   SET_RANDOM_RADIAL_GRADIENT: "Установить случайный радиальный градиент в качестве баннера для текущей заметки",
   SET_RANDOM_MESH_GRADIENT: "Установить случайный сетчатый градиент в качестве баннера для текущей заметки",
+  ALLOW_PROGRESS_BARS_IT_TEXT_PROPS: 'Разрешить полосы прогресса для текстовых свойств',
 
-
-  ALLOW_PROGRESS_BARS_IT_TEXT_PROPS: 'Разрешить полосы прогресса для текстовых свойств'
-
-
-
-
+  START_TYPING_TO_SEE_MORE_RESULTS: "Начните печатать чтобы увидеть больше результатов...",
 };

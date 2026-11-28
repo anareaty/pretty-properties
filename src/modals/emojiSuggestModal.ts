@@ -2,6 +2,7 @@ import { SuggestModal, TFile, App, Editor, FrontMatterCache } from "obsidian";
 import Emojilib from "emojilib";
 import PrettyPropertiesPlugin from "src/main";
 import { setNestedProperty } from "src/utils/propertyUtils";
+import { i18n } from "src/localization/localization";
 
 
 export class EmojiSuggestModal extends SuggestModal<string> {
@@ -12,6 +13,7 @@ export class EmojiSuggestModal extends SuggestModal<string> {
         super(app)
         this.propName = plugin.settings.iconProperty;
         this.editor = editor
+        this.setPlaceholder(i18n.t("START_TYPING_TO_SEE_MORE_RESULTS"))
     }
 
     getSuggestions(query: string): string[] {
@@ -24,7 +26,7 @@ export class EmojiSuggestModal extends SuggestModal<string> {
             });
         });
     }
-    renderSuggestion(emoji: string, el: Element) {
+    renderSuggestion(emoji: string, el: HTMLElement) {
         el.createDiv({ text: emoji });
         el.classList.add("image-suggestion-item");
         el.classList.add("emoji-icon");

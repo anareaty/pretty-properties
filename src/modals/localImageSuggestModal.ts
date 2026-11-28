@@ -1,4 +1,5 @@
 import { SuggestModal, TFile, App, MarkdownRenderer, Editor, FrontMatterCache, Component, setTooltip } from "obsidian";
+import { i18n } from "src/localization/localization";
 import PrettyPropertiesPlugin from "src/main";
 import { setNestedProperty } from "src/utils/propertyUtils";
 
@@ -27,6 +28,7 @@ export class LocalImageSuggestModal extends SuggestModal<string> {
       this.propName = propName
       this.editor = editor
       this.renderComponent = new Component()
+      this.setPlaceholder(i18n.t("START_TYPING_TO_SEE_MORE_RESULTS"))
     }
 
     getSuggestions(query:string): string[] {
