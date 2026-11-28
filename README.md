@@ -26,8 +26,11 @@ The main features:
 - [Progress bars](#progress-bars)
 - [Property quick search](#property-quick-search)
 - [Extra features](#extra-features)
+- [Contribution](#contribution)
 
 # Cover image
+
+![person profile note](images/image-2.png)
 
 Add image near the metadata block to save space in the note. Works great for book notes, people profiles etc. You can change the shape and size of the image.
 
@@ -55,23 +58,25 @@ Right-click on the cover to change it's shape, position or select another image.
 
 Changing position allows you to place the cover on the left, right, top or bottom of the metadata block. You can set the default position in the settings.
 
-![person profile note](images/image-2.png)
+
 
 # Banner
+
+![note with banner](images/image-3.png)
 
 You can add banners to your notes. To do so run command "Select banner image". It will add the "banner" property to your note. Right-click on the banner to change the banner image or it's position.  
 You can set specific folder to look for the local banner images.
 
 You can edit the banner property manually. There are the supported kinds of property data for banners:
-- wikilinks: `![[My cover]]` or `[[My cover]]`;
-- markdown links: `![My cover](My%20cover.png)` or `[My cover](My%20cover.png)`;
+- wikilinks: `![[My banner]]` or `[[My banner]]`;
+- markdown links: `![My banner](My%20banner.png)` or `[My banner](My%20banner.png)`;
 - raw URL links: `https://...`;
 - raw file links: `file://...`;
 - base64-encoded images: `data:image/...base64...`;
 - css color value: `#dd4bb660`;
 - css gradient value: `linear-gradient(258deg, #99fad0 0%, #094aa5 100%)`.
 
-With color or grafdient values you can create banners without any images. You don't have to write any css yourself: in banner selection menu you can find a color picker and gradient editor. It is also possible to generate random gradients. You can do this from banner menu or using special commands. 
+With color or gradient values you can create banners without any images. You don't have to write any css yourself: in banner selection menu you can find a color picker and gradient editor. It is also possible to generate random gradients. You can do this from banner menu or using special commands. 
 
 Pretty Properties API also exposes a method `generateRandomGradientString()`. It creates a css gradient string that can be used by Templater or other plugins. It can be called whithout parameters or can take parameters `"linear"`, `"radial"` or `"mesh"` if you want a gradient of the specific type.
 
@@ -85,18 +90,20 @@ banner: <%`"${PrettyPropertiesApi.generateRandomGradientString("linear")}"`%>
 
 If you are using some other banner plugin, like Pixel Banner or Simple Banner, it may conflict with the Pretty Properties' banners. To avoid this you can go to the settings and turn the banner feature off. Alternatively you can just change the banner property. This way you can use Pretty Properties' banners in some notes and the different plugin's banners in another notes.
 
-![note with banner](images/image-3.png)
+
 
   
 
 # Icon
 
-You can add icons alongside tha banner or just on their own. To do this run the command "Select icon". This will ad the "icon" property to you note. For the icon you can use images, built-in Obsidian icons or any symbols, including emoji. You can set a specific folder to look for local icon images.
+![base](images/image_icon.png)
+
+You can add icons alongside banners or just on their own. To do this run the command "Select icon". This will add the "icon" property to you note. For the icon you can use images, built-in Obsidian icons or any symbols, including emoji. You can set a specific folder to look for local icon images.
 
 You can edit the icon property manually. There are the supported kinds of property data for icons:
 - for image icons:
-  - wikilinks: `![[My cover]]` or `[[My cover]]`;
-  - markdown links: `![My cover](My%20cover.png)` or `[My cover](My%20cover.png)`;
+  - wikilinks: `![[My icon]]` or `[[My icon]]`;
+  - markdown links: `![My icon](My%20icon.png)` or `[My icon](My%20icon.png)`;
   - raw URL links: `https://...`;
   - raw file links: `file://...`;
   - base64-encoded images: `data:image/...base64...`;
@@ -105,9 +112,9 @@ You can edit the icon property manually. There are the supported kinds of proper
 
 In the settings you can select the opion to show icon inside the inline title instead of the top of the note. 
 
-![base](images/image_icon.png)
-
 # Hiding properties
+
+![property menu with hide option](images/image-4.png) 
 
 If you have many properties in the note, you may want to hide some of them while keeping the others visible. This plugin makes it easy. Click on the property icon and select "Hide property" in menu. If you want to see it again, run command "Toggle reveal / hide all hidden properties". After that you will see the hidden properties and can mark them as not hidden.
 
@@ -119,9 +126,9 @@ Additionally you can hide the properies header and property adding button. There
 
 If you are using the keyboard navigation, all hidden elements will be temporarily revealed when you focus on them with keyboard. I allows you to edit any properties without unhiding them.
 
-![property menu with hide option](images/image-4.png) 
-
 # Colored properties and tags
+
+![property color menu](images/image-5.png) 
 
 You can assign their own colors to the property values. It includes list properties, text properties and tags. Assigning colors to tags affects both frontmatter tags and inline tags inside the note.
 
@@ -257,6 +264,8 @@ Show a steamid property as an iframe (to render cover as iframe add this templat
 
 # Progress bars
 
+![progress bar](images/image-6.png)
+
 Right-click on the number property icon to add simple progress bar to any number property. By default maximum value of progress bar is 100 and property value is treated as percent. If you want to add custom number as progress maximum, you need to add additional number property to the note and in the first property menu select the option "Set max progress from another property".
 
 Alternatively you can set up progress bar for the text property the same way, but text properties support is disabled by default, you need to enable it in the settings. Text properties will only show progress bars it they have numeric values (for example, "50") or two numbers separated by slash (for example, "50 / 100"). With text properties you can not set maximum value from another property.
@@ -282,7 +291,7 @@ if(note["maxProperty"], (if(note["valueProperty"], note["valueProperty"], 0) / n
 "' data-tooltip-position='top' data-tooltip-delay='500'></div>"), "")
 ```
 
-![progress bar](images/image-6.png)
+
 
 
 
@@ -309,3 +318,22 @@ There are couple of the extra features added mostly to reuse the existing code. 
 1. Commands in command pallette to insert a local image or an emoji into a note. Let you chose an image or emoji from the visual selection menu, the same as used when you select a cover or an icon.
 
 2. When you right-click on an inline tag in a note in the editor menu added the option to quickly delete the tag.
+
+
+# Contribution
+
+Currently I don't accept pull requests for adding new features or changing the plugin behaviour. If you interested in some changes make a feature request. You can add a pull request if you fixed a bug or added a translation.
+
+Currently the plugin supports two languages: English and Russian, since they are only languages I know. You can add your own translation for another language:
+- create a ts file in `src/localization/locales/` folder and name it after your language abbreviation (for example, `de.ts`);
+- copy all text from `src/localization/locales/en.ts` to this file;
+- replace strings between quotation marks to translated strings;
+- edit file `src/localization/localization.ts` by adding your language to the `locales` object like this:
+
+  ```ts
+  const locales: Record<string, LocaleObj> = {
+    en,
+    ru,
+    de
+  };
+  ```
