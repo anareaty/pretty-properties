@@ -88,14 +88,23 @@
   --pp-banner-top-spacing-phone: calc(var(--banner-height) + var(--banner-margin) - var(--view-top-spacing-markdown));
   --pp-banner-top-spacing: calc(var(--banner-height) + var(--banner-margin));
   margin-top: var(--pp-banner-top-spacing);
-
-
 }
 
 
 .is-phone .mod-root .workspace-leaf-content .has-banner > .markdown-source-view > .cm-editor > .cm-scroller > .cm-sizer,
 .is-phone .mod-root .workspace-leaf-content .has-banner > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer {
   margin-top: var(--pp-banner-top-spacing-phone, var(--pp-banner-top-spacing));
+}
+
+
+/* Fix for Advanced Multi Column */
+
+.has-banner > .markdown-reading-view > .markdown-preview-view.amc-reading-columns-active > .markdown-preview-sizer {
+  padding-top: var(--pp-banner-top-spacing);
+}
+
+.is-phone .has-banner > .markdown-reading-view > .markdown-preview-view.amc-reading-columns-active > .markdown-preview-sizer {
+  padding-top: var(--pp-banner-top-spacing-phone, var(--pp-banner-top-spacing));
 }
 
 
@@ -2112,6 +2121,24 @@ button.longtext-color-button:hover {
 }
 
 
+.pp-image-buttons-row button {
+  box-shadow: none;
+  color: var(--text-faint);
+  height: 28px;
+  font-family: var(--font-ui-small);
+  padding: 0 6px;
+  border-radius: 4px;
+}
+
+.pp-image-buttons-row button:hover {
+  background-color: var(--background-modifier-hover);
+  color: var(--text-muted);
+}
+
+
+
+
+
 
 .gradient-preview-wrapper {
   width: 100%; 
@@ -2181,3 +2208,19 @@ button.longtext-color-button:hover {
 .pp-gradient-modal {
   --dialog-width: 600px;
 }
+
+
+/* Fix for Advanced Multi Column */
+
+.has-banner > .markdown-reading-view > .markdown-preview-view.amc-reading-columns-active > .markdown-preview-sizer {
+  padding-top: var(--pp-banner-top-spacing);
+}
+
+.is-phone .has-banner > .markdown-reading-view > .markdown-preview-view.amc-reading-columns-active > .markdown-preview-sizer {
+  padding-top: var(--pp-banner-top-spacing-phone, var(--pp-banner-top-spacing));
+}
+
+
+
+
+
