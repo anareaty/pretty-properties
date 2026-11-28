@@ -79,6 +79,20 @@ export const getFormatSettingsDefinitions = (tab: PPSettingTab) => {
                                 updateAllProperties(plugin);
                             }));
                     }
+                }, {
+                    name: i18n.t("SHOW_FORMATTINGS_FOR_EMPTY_PROPERTIES"),
+                    render: (setting: Setting) => {
+                        setting.addToggle(toggle => toggle
+                            .setValue(plugin.settings.showFormattingsForEmptyProperties)
+                            .onChange(async (value) => {
+                                plugin.settings.showFormattingsForEmptyProperties = value
+                                await plugin.saveSettings();
+                                if (requireApiVersion("1.13.0")) {
+                                    tab.update()			
+                                }
+                                updateAllProperties(plugin);
+                            }));
+                    }
                 }
             ]
         },

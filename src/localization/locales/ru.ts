@@ -287,6 +287,6 @@ export default {
   SET_RANDOM_RADIAL_GRADIENT: "Установить случайный радиальный градиент в качестве баннера для текущей заметки",
   SET_RANDOM_MESH_GRADIENT: "Установить случайный сетчатый градиент в качестве баннера для текущей заметки",
   ALLOW_PROGRESS_BARS_IT_TEXT_PROPS: 'Разрешить полосы прогресса для текстовых свойств',
-
   START_TYPING_TO_SEE_MORE_RESULTS: "Начните печатать чтобы увидеть больше результатов...",
+  SHOW_FORMATTINGS_FOR_EMPTY_PROPERTIES: "Показывать форматирование для пустых свойств",
 };

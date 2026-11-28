@@ -49,6 +49,7 @@ export const updatePropertyFormatting = (
     
 
     if (!propertyFormat) return
+    if (!value && !plugin.settings.showFormattingsForEmptyProperties) return
 
     let overlayElement = createSpan()
     overlayElement.classList.add("pp-formatted-value-overlay")

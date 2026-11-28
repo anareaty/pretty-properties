@@ -277,6 +277,6 @@ export default {
   SET_RANDOM_RADIAL_GRADIENT: "Set random radial gradient banner for the current note",
   SET_RANDOM_MESH_GRADIENT: "Set random mesh gradient banner for the current note",
   ALLOW_PROGRESS_BARS_IT_TEXT_PROPS: 'Allow progress bars for text properties',
-
   START_TYPING_TO_SEE_MORE_RESULTS: "Start typing to see more results...",
+  SHOW_FORMATTINGS_FOR_EMPTY_PROPERTIES: "Show formattings for empty properties",
 };

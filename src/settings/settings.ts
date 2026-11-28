@@ -142,6 +142,7 @@ export interface PPPluginSettings {
 	bannerFadingProperty: string
 	enableImageButtons: boolean
 	enableProgressBarsForTextProperties: boolean
+	showFormattingsForEmptyProperties: boolean
 }
 
 
@@ -312,7 +313,8 @@ export const DEFAULT_SETTINGS: PPPluginSettings = {
 	iconBgProperty: "icon_bg",
 	bannerFadingProperty: "banner_fade",
 	enableImageButtons: true,
-	enableProgressBarsForTextProperties: false
+	enableProgressBarsForTextProperties: false,
+	showFormattingsForEmptyProperties: false
 }
 
 
