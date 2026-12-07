@@ -1,5 +1,5 @@
 import PrettyPropertiesPlugin from "src/main";
-import { updateDateInput, updateDateTimeInput } from "src/updates/updateDates";
+import { updateDateEl, updateDateInput, updateDateTimeInput } from "src/updates/updateDates";
 import { updateCardLongtext, updateValueListElement } from "src/updates/updatePills";
 import { around, dedupe } from "monkey-around";
 import { BasesPluginInstance } from "@obsidian-typings/obsidian-public-latest";
@@ -11,8 +11,15 @@ interface Bases extends BasesPluginInstance {
 }
 
 type ListCell = {
-    propertyId: string,
+    propertyId: string
     el: HTMLElement
+    renderer: {
+        value: {
+            date: Date
+        }
+    }
+    pp_patched: boolean
+    render: () => void
 }
 
 export interface ListBasesView extends BasesView {
@@ -63,6 +70,18 @@ export const processBaseListProperties = (view: ListBasesView, plugin: PrettyPro
             
                 if (row) {
                     for (let cell of row.cells) {
+                        if (!cell.pp_patched) {
+                            cell.pp_patched = true
+                            let old_property_render = cell.render
+            
+                            cell.render = (...args2) => {
+                                let rendered = old_property_render.call(cell, ...args2)
+                                if (plugin._loaded) {
+                                    processBaseListProperty(cell, plugin)
+                                }
+                                return rendered
+                            }
+                        }
                         processBaseListProperty(cell, plugin)
                     }
                 }
@@ -89,6 +108,7 @@ const processBaseListProperty = (property: ListCell, plugin: PrettyPropertiesPlu
     else if (prop.startsWith("note.")) {
         let propName = prop.replace("note.", "")
         let type = getPropertyType(propName, plugin)
+        if (typeof type != "string") return
 
         if (type == "multitext" || type == "aliases") {
             let elements = property.el.querySelectorAll(".value-list-element")
@@ -106,15 +126,23 @@ const processBaseListProperty = (property: ListCell, plugin: PrettyPropertiesPlu
  
         else if (type == "date") {
             let input = property.el.querySelector("input");
+            let dateEl = property.el.querySelector("span.date-value")
             if (input?.instanceOf(HTMLInputElement)) {
                 updateDateInput(input, plugin)
+            } else if (dateEl instanceof HTMLElement) {
+                let date = property.renderer.value.date
+                updateDateEl(date, dateEl, type, plugin)
             }
         }
 
         else if (type == "datetime") {
             let input = property.el.querySelector("input");
+            let dateEl = property.el.querySelector("span.date-value")
             if (input?.instanceOf(HTMLInputElement)) {
                 updateDateTimeInput(input, plugin)
+            } else if (dateEl instanceof HTMLElement) {
+                let date = property.renderer.value.date
+                updateDateEl(date, dateEl, type, plugin)
             }
         }
     }

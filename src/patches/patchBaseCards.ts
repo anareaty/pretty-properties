@@ -1,5 +1,5 @@
 import PrettyPropertiesPlugin from "src/main";
-import { updateDateInput, updateDateTimeInput } from "src/updates/updateDates";
+import { updateDateEl, updateDateInput, updateDateTimeInput } from "src/updates/updateDates";
 import { updateCardLongtext, updateValueListElement } from "src/updates/updatePills";
 import { around, dedupe } from "monkey-around";
 import { BasesPluginInstance } from "@obsidian-typings/obsidian-public-latest";
@@ -10,9 +10,16 @@ interface Bases extends BasesPluginInstance {
     registrations: {cards: BasesViewRegistration}
 }
 
-type CardProp = {
-    prop: string,
+export type CardProp = {
+    prop: string
     lineEl: HTMLElement
+    renderer: {
+        value: {
+            date: Date
+        }
+    }
+    pp_patched: boolean
+    render: () => void
 }
 
 export interface CardsBasesView extends BasesView {
@@ -39,11 +46,12 @@ export const patchBaseCards = (plugin: PrettyPropertiesPlugin) => {
 
                 view.updateVirtualDisplay = (...args2) => {
                     let update = old_view_updateVirtualDisplay.call(view)
-                    processBaseCardProperties(view, plugin)
+                    if (plugin._loaded) {
+                        processBaseCardProperties(view, plugin)
+                    }
                     return update
                 }
             }
-            
 
             return view
             })
@@ -58,6 +66,17 @@ export const processBaseCardProperties = (view: CardsBasesView, plugin: PrettyPr
 
     for (let item of view.items) {
         for (let property of item.props) {
+            if (!property.pp_patched) {
+                property.pp_patched = true
+                let old_property_render = property.render
+                property.render = (...args2) => {
+                    let rendered = old_property_render.call(property, ...args2)
+                    if (plugin._loaded) {
+                        processBaseCardProperty(property, plugin)
+                    }
+                    return rendered
+                }
+            }
             processBaseCardProperty(property, plugin)
         }
     }
@@ -96,15 +115,25 @@ export const processBaseCardProperty = (property: CardProp, plugin: PrettyProper
 
         else if (type == "date") {
             let input = property.lineEl.querySelector("input");
+            let dateEl = property.lineEl.querySelector("span.date-value")
+
             if (input?.instanceOf(HTMLInputElement)) {
                 updateDateInput(input, plugin)
+
+            } else if (dateEl instanceof HTMLElement) {
+                let date = property.renderer.value.date
+                updateDateEl(date, dateEl, type, plugin)
             }
         }
 
         else if (type == "datetime") {
             let input = property.lineEl.querySelector("input");
+            let dateEl = property.lineEl.querySelector("span.date-value")
             if (input?.instanceOf(HTMLInputElement)) {
                 updateDateTimeInput(input, plugin)
+            } else if (dateEl instanceof HTMLElement) {
+                let date = property.renderer.value.date
+                updateDateEl(date, dateEl, type, plugin)
             }
         }
     } 

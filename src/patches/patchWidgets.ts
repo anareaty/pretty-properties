@@ -74,8 +74,17 @@ export const updateWidgets = (type: string, rendered: PropertyWidgetComponentBas
 
 
   if (type == "date") {
-    let input = el.querySelector("input");
+    
+    let input = el.querySelector("input")
+    let dateDiv = el.querySelector("div.date-input")
+
+    if (value) {
+      el.setAttribute("data-property-date-value", value.toString())
+    }
+    
+
     if (input) {
+      // Old version
       updateDateInput(input, plugin)
       input.onchange = () => {
         updateDateInput(input, plugin);
@@ -83,6 +92,40 @@ export const updateWidgets = (type: string, rendered: PropertyWidgetComponentBas
       input.onblur = () => {
         updateDateInput(input, plugin);
       };
+    } else if (dateDiv instanceof HTMLDivElement) {
+
+      // New version
+
+      let segments = dateDiv.querySelectorAll(".date-input-segment")
+
+      const updateDateFromSegments = () => {
+        let yearSegment = dateDiv.querySelector(".date-input-segment[data-segment-type='year']")
+        let monthSegment = dateDiv.querySelector(".date-input-segment[data-segment-type='month']")
+        let daySegment = dateDiv.querySelector(".date-input-segment[data-segment-type='day']")
+        
+        if (yearSegment && monthSegment && daySegment) {
+          let yearValue = yearSegment!.getAttribute("aria-valuenow") || ""
+          if (yearValue.length < 4) yearValue = "0".repeat(4 - yearValue.length) + yearValue
+          let monthValue = monthSegment!.getAttribute("aria-valuenow") || ""
+          if (monthValue.length == 1) monthValue = "0" + monthValue
+          let dayValue = daySegment!.getAttribute("aria-valuenow") || ""
+          if (dayValue.length == 1) dayValue = "0" + dayValue
+          let dateString = yearValue + "-" + monthValue + "-" + dayValue
+          el.setAttribute("data-property-date-value", dateString)
+          updateDateInput(dateDiv, plugin, rendered)
+        }
+      }
+
+      for (let segment of segments) {
+        if (segment instanceof HTMLElement) {
+          segment.onblur = () => {
+            updateDateFromSegments()
+            
+          }
+        }
+      }
+
+      updateDateInput(dateDiv, plugin, rendered)
     }
   }
 

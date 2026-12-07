@@ -892,7 +892,8 @@ button.pp-settings-tab:not(.pp-settings-tab-selected):hover {
 }
 
 .metadata-property-value.has-custom-date:not(:focus-within) input.metadata-input-text.mod-date:not(.is-empty)::-webkit-datetime-edit,
-.metadata-property-value.has-custom-date:not(:focus-within) input.metadata-input-text.mod-datetime:not(.is-empty)::-webkit-datetime-edit {
+.metadata-property-value.has-custom-date:not(:focus-within) input.metadata-input-text.mod-datetime:not(.is-empty)::-webkit-datetime-edit
+{
   display: none;
 }
 
@@ -949,6 +950,13 @@ body {
 .bases-list-property [data-relative-date="past"] .custom-date,
 .metadata-property-value:not(.has-custom-date)[data-relative-date="past"] input.mod-date,
 .metadata-property-value:not(.has-custom-date)[data-relative-date="past"] input.mod-datetime,
+
+.metadata-property-value:not(.has-custom-date)[data-relative-date="past"] .date-input,
+.bases-cards-line[data-relative-date="past"] .date-value,
+.bases-kanban-card-line[data-relative-date="past"] .date-value,
+.bases-rendered-value[data-relative-date="past"] .date-value,
+
+
 .bases-cards-line[data-relative-date="past"] input.mod-date,
 .bases-cards-line[data-relative-date="past"] input.mod-datetime,
 .bases-kanban-card-line[data-relative-date="past"] input.mod-date,
@@ -970,6 +978,14 @@ body {
 .bases-list-property [data-relative-date="present"] .custom-date,
 .metadata-property-value:not(.has-custom-date)[data-relative-date="present"] input.mod-date,
 .metadata-property-value:not(.has-custom-date)[data-relative-date="present"] input.mod-datetime,
+
+.metadata-property-value:not(.has-custom-date)[data-relative-date="present"] .date-input,
+.bases-cards-line[data-relative-date="present"] .date-value,
+.bases-kanban-card-line[data-relative-date="present"] .date-value,
+.bases-rendered-value[data-relative-date="present"] .date-value,
+
+
+
 .bases-cards-line[data-relative-date="present"] input.mod-date,
 .bases-cards-line[data-relative-date="present"] input.mod-datetime,
 .bases-kanban-card-line[data-relative-date="present"] input.mod-date,
@@ -990,6 +1006,12 @@ body {
 .bases-list-property [data-relative-date="future"] .custom-date, 
 .metadata-property-value:not(.has-custom-date)[data-relative-date="future"] input.mod-date,
 .metadata-property-value:not(.has-custom-date)[data-relative-date="future"] input.mod-datetime,
+
+.metadata-property-value:not(.has-custom-date)[data-relative-date="future"] .date-input,
+.bases-cards-line[data-relative-date="future"] .date-value,
+.bases-kanban-card-line[data-relative-date="future"] .date-value,
+.bases-rendered-value[data-relative-date="future"] .date-value,
+
 .bases-cards-line[data-relative-date="future"] input.mod-date,
 .bases-cards-line[data-relative-date="future"] input.mod-datetime,
 .bases-kanban-card-line[data-relative-date="future"] input.mod-date,
@@ -1170,7 +1192,9 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
 .hide-metadata-if-props-empty-reading:not(.show-hidden-properties) .markdown-preview-view .metadata-container.pp-mc-hidden.has-cover :is(.metadata-properties-heading, .metadata-content):not(:focus, :focus-within),
 
 .hide-metadata-add-button .markdown-source-view .metadata-content:not(:focus-within) .metadata-add-button,
-.hide-metadata-add-button .markdown-preview-view .metadata-content:not(:focus-within) .metadata-add-button
+.hide-metadata-add-button .markdown-preview-view .metadata-content:not(:focus-within) .metadata-add-button,
+
+.metadata-property-value.has-custom-date:not(:focus-within) .date-input
 {
   position: absolute;
   width: 1px;
@@ -1332,9 +1356,25 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
 
 
 .pp-pill-padding-all .metadata-input-text.mod-date,
-.pp-pill-padding-all .metadata-input-text.mod-datetime {
+.pp-pill-padding-all .metadata-input-text.mod-datetime
+{
   margin-left: var(--tag-padding-x);
 }
+
+
+
+.pp-pill-padding-all .date-input,
+.pp-pill-padding-colored:not(.date-past-default) div[data-relative-date="past"] .date-input,
+.pp-pill-padding-colored:not(.date-present-default) div[data-relative-date="present"] .date-input,
+.pp-pill-padding-colored:not(.date-future-default) div[data-relative-date="future"] .date-input,
+.pp-pill-padding-non-transparent:not(.date-past-default) div[data-relative-date="past"] .date-input,
+.pp-pill-padding-non-transparent:not(.date-present-default) div[data-relative-date="present"] .date-input,
+.pp-pill-padding-non-transparent:not(.date-future-default) div[data-relative-date="future"] .date-input {
+  padding: 0 var(--tag-padding-x);
+  margin-left: 8px;
+}
+
+
 
 .pp-pill-padding-all .multi-select-pill,
 .pp-pill-padding-colored .colored,

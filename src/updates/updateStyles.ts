@@ -234,6 +234,25 @@ export const updateRelativeDateColors = (plugin: PrettyPropertiesPlugin) => {
   }
   document.body.setCssProps(relativeDatesProps);
 
+  if (pastBgColor == "") {
+    document.body.classList.add("date-past-default")
+  } else {
+    document.body.classList.remove("date-past-default")
+  }
+
+  if (presentBgColor == "") {
+    document.body.classList.add("date-present-default")
+  } else {
+    document.body.classList.remove("date-present-default")
+  }
+
+  if (futureBgColor == "") {
+    document.body.classList.add("date-future-default")
+  } else {
+    document.body.classList.remove("date-future-default")
+  }
+
+
   if (coloredDatesClass) {
     document.body.classList.add(coloredDatesClass)
   }

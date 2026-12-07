@@ -4,10 +4,10 @@ import { computeFormattedValue, getPropertyFormatObj, setOverlayContent } from "
 
 
 
-export const updateDateInput = (input: HTMLInputElement, plugin: PrettyPropertiesPlugin) => {
-	let value = input.value;
+export const updateDateInput = (input: HTMLInputElement | HTMLDivElement, plugin: PrettyPropertiesPlugin, rendered?: any) => {
 	let parent = input.parentElement
 	let grandParent = parent?.parentElement
+	let value = parent?.getAttribute("data-property-date-value") || ""
 
 	if (!grandParent) return
 
@@ -47,12 +47,6 @@ export const updateDateInput = (input: HTMLInputElement, plugin: PrettyPropertie
 		let isBase = parent.classList.contains("bases-table-cell")
 		let existingCustomDateElement = parent.querySelector(".custom-date")
 
-
-		//if (value && plugin.settings.enableCustomDateFormat && 
-		//	(customDateFormat || propertyFormatObj.format) && 
-		//	(!isBase || plugin.settings.enableCustomDateFormatInBases || propertyFormatObj.format)) {
-
-
 		
 		let allowedRenderCustomDate = !isBase || plugin.settings.enableCustomDateFormatInBases
 		let needRenderCustomDate = plugin.settings.enableCustomDateFormat && customDateFormat && allowedRenderCustomDate
@@ -73,13 +67,6 @@ export const updateDateInput = (input: HTMLInputElement, plugin: PrettyPropertie
 			} else if (customDateFormat) {
 				customDate = moment(value).format(customDateFormat);
 			}
-
-			
-			
-
-
-
-
 
 
 
@@ -108,8 +95,17 @@ export const updateDateInput = (input: HTMLInputElement, plugin: PrettyPropertie
 				let customDateEl = createSpan()
 				customDateEl.classList.add("custom-date")
 
-				customDateEl.onclick = () => {
-					input.focus()
+				customDateEl.onclick = (e) => {
+					if (input.classList.contains("date-input")) {
+						// New version
+						let firstSegment = input.querySelector(".date-input-segment")
+						if (firstSegment instanceof HTMLElement) {
+							rendered?.dateInput?.handleMouseDown(e)
+						}
+
+					} else {
+						input.focus()
+					}
 				}
 
 
@@ -261,3 +257,32 @@ export const updateDateTimeInput = (input: HTMLInputElement, plugin: PrettyPrope
 
 
 
+
+
+
+export const updateDateEl = (date: Date, dateEl: HTMLElement, type: string, plugin: PrettyPropertiesPlugin) => {
+	let customDateFormat = plugin.settings.customDateFormat
+
+	if (type == "datetime") {
+		customDateFormat = plugin.settings.customDateTimeFormat
+	} 
+
+	let momentDate = moment(date)
+	
+	if (plugin.settings.enableCustomDateFormat && plugin.settings.enableCustomDateFormatInBases && customDateFormat) {
+		let formattedDate = momentDate.format(customDateFormat)
+		dateEl.empty()
+		dateEl.append(formattedDate)
+	}
+
+	let parent = dateEl.parentElement
+	let value = momentDate.toISOString(true).slice(0, 10)
+	let currentTime = moment().toISOString(true).slice(0, 10)
+	if (currentTime == value) {
+		parent?.setAttribute("data-relative-date", "present");
+	} else if (currentTime > value) {
+		parent?.setAttribute("data-relative-date", "past");
+	} else {
+		parent?.setAttribute("data-relative-date", "future");
+	}
+}

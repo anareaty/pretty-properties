@@ -2,7 +2,7 @@ import PrettyPropertiesPlugin from "src/main";
 import { around, dedupe } from "monkey-around";
 import { BasesPluginInstance } from "@obsidian-typings/obsidian-public-latest";
 import { BasesView, BasesViewRegistration } from "obsidian";
-import { processBaseCardProperty } from "./patchBaseCards";
+import { CardProp, processBaseCardProperty } from "./patchBaseCards";
 
 
 interface Bases extends BasesPluginInstance {
@@ -13,10 +13,7 @@ export interface KanbanBasesView extends BasesView {
     updateVirtualDisplay: () => void
     columns: {
         items: {
-            props: {
-                prop: string,
-                lineEl: HTMLElement
-            }[]
+            props: CardProp[]
         }[]
     }[],
     pp_patched: boolean
