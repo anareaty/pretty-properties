@@ -149,7 +149,7 @@ export const updateAllProperties = (plugin:PrettyPropertiesPlugin) => {
                                 if (propertyEditor.type == "multitext" || propertyEditor.type == "tags" || propertyEditor.type == "aliases") {
                                     let rendered = propertyEditor as MultitextPropertyWidgetComponent | AliasesPropertyWidgetComponent | TagsPropertyWidgetComponent
                                     value = rendered.multiselect?.values
-                                } else if (propertyEditor.type == "text" || propertyEditor.type == "datetime") {
+                                } else if (propertyEditor.type == "text" || propertyEditor.type == "date" || propertyEditor.type == "datetime") {
                                     let rendered = propertyEditor as TextPropertyWidgetComponent | DatePropertyWidgetComponentBase
                                     value = rendered.value
                                 } else if (propertyEditor.type == "number" || propertyEditor.type == "checkbox") {

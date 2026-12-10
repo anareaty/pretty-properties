@@ -27,7 +27,7 @@ export const patchBaseKanban = (plugin: PrettyPropertiesPlugin) => {
 
     plugin.patches.uninstallPPBaseCardsPatch = around(bases.registrations.kanban, {
         factory(oldFactory) {
-            return dedupe("pp-patch-base-cards-around-key", oldFactory, (...args) => {
+            return dedupe("pp-patch-base-kanban-around-key", oldFactory, (...args) => {
             let view = oldFactory && oldFactory.apply(this, args) as KanbanBasesView
 
             if (!view.pp_patched) {

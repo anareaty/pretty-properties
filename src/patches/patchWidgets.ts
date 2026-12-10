@@ -21,6 +21,15 @@ interface MetadataTypeManagerOld {
 }
 
 
+export interface DateInputPropertyWidgetComponent {
+  dateInput: {
+    dateString: string
+    handleMouseDown: (e: MouseEvent) => void
+    setSelectedIndex: (num: number) => void
+  }
+}
+
+
 
 export const updateWidgets = (type: string, rendered: PropertyWidgetComponentBase, args: WidgetArgs, plugin: PrettyPropertiesPlugin) => {
 
@@ -96,36 +105,22 @@ export const updateWidgets = (type: string, rendered: PropertyWidgetComponentBas
 
       // New version
 
+      let renderedTyped = rendered as unknown as DateInputPropertyWidgetComponent
+
       let segments = dateDiv.querySelectorAll(".date-input-segment")
 
-      const updateDateFromSegments = () => {
-        let yearSegment = dateDiv.querySelector(".date-input-segment[data-segment-type='year']")
-        let monthSegment = dateDiv.querySelector(".date-input-segment[data-segment-type='month']")
-        let daySegment = dateDiv.querySelector(".date-input-segment[data-segment-type='day']")
-        
-        if (yearSegment && monthSegment && daySegment) {
-          let yearValue = yearSegment!.getAttribute("aria-valuenow") || ""
-          if (yearValue.length < 4) yearValue = "0".repeat(4 - yearValue.length) + yearValue
-          let monthValue = monthSegment!.getAttribute("aria-valuenow") || ""
-          if (monthValue.length == 1) monthValue = "0" + monthValue
-          let dayValue = daySegment!.getAttribute("aria-valuenow") || ""
-          if (dayValue.length == 1) dayValue = "0" + dayValue
-          let dateString = yearValue + "-" + monthValue + "-" + dayValue
-          el.setAttribute("data-property-date-value", dateString)
-          updateDateInput(dateDiv, plugin, rendered)
-        }
-      }
 
       for (let segment of segments) {
         if (segment instanceof HTMLElement) {
           segment.onblur = () => {
-            updateDateFromSegments()
+            el.setAttribute("data-property-date-value", renderedTyped.dateInput.dateString)
+            updateDateInput(dateDiv, plugin, renderedTyped)
             
           }
         }
       }
 
-      updateDateInput(dateDiv, plugin, rendered)
+      updateDateInput(dateDiv, plugin, renderedTyped)
     }
   }
 
@@ -133,6 +128,11 @@ export const updateWidgets = (type: string, rendered: PropertyWidgetComponentBas
 
   if (type == "datetime") {
     let input = el.querySelector("input");
+    let dateDiv = el.querySelector("div.date-input")
+
+    if (value) {
+      el.setAttribute("data-property-date-value", value.toString())
+    }
 
     if (input) {
       updateDateTimeInput(input, plugin)
@@ -142,6 +142,24 @@ export const updateWidgets = (type: string, rendered: PropertyWidgetComponentBas
       input.onblur = () => {
         updateDateTimeInput(input, plugin);
       };
+    } else if (dateDiv instanceof HTMLDivElement) {
+
+      // New version
+
+      let renderedTyped = rendered as unknown as DateInputPropertyWidgetComponent
+
+      let segments = dateDiv.querySelectorAll(".date-input-segment")
+
+      for (let segment of segments) {
+        if (segment instanceof HTMLElement) {
+          segment.onblur = () => {
+            el.setAttribute("data-property-date-value", renderedTyped.dateInput.dateString)
+            updateDateTimeInput(dateDiv, plugin, renderedTyped)            
+          }
+        }
+      }
+
+      updateDateTimeInput(dateDiv, plugin, renderedTyped)
     }
     
   }

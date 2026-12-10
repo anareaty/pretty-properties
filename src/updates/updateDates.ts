@@ -1,10 +1,11 @@
 import { moment } from "obsidian";
 import PrettyPropertiesPlugin from "src/main";
 import { computeFormattedValue, getPropertyFormatObj, setOverlayContent } from "./updatePropertyFormattings";
+import { DateInputPropertyWidgetComponent } from "src/patches/patchWidgets";
 
 
 
-export const updateDateInput = (input: HTMLInputElement | HTMLDivElement, plugin: PrettyPropertiesPlugin, rendered?: any) => {
+export const updateDateInput = (input: HTMLInputElement | HTMLDivElement, plugin: PrettyPropertiesPlugin, rendered?: DateInputPropertyWidgetComponent) => {
 	let parent = input.parentElement
 	let grandParent = parent?.parentElement
 	let value = parent?.getAttribute("data-property-date-value") || ""
@@ -98,10 +99,7 @@ export const updateDateInput = (input: HTMLInputElement | HTMLDivElement, plugin
 				customDateEl.onclick = (e) => {
 					if (input.classList.contains("date-input")) {
 						// New version
-						let firstSegment = input.querySelector(".date-input-segment")
-						if (firstSegment instanceof HTMLElement) {
-							rendered?.dateInput?.handleMouseDown(e)
-						}
+						rendered?.dateInput?.handleMouseDown(e)
 
 					} else {
 						input.focus()
@@ -145,10 +143,10 @@ export const updateDateInput = (input: HTMLInputElement | HTMLDivElement, plugin
 
 
 
-export const updateDateTimeInput = (input: HTMLInputElement, plugin: PrettyPropertiesPlugin) => {
-	let value = input.value;
+export const updateDateTimeInput = (input: HTMLInputElement | HTMLDivElement, plugin: PrettyPropertiesPlugin, rendered?: DateInputPropertyWidgetComponent) => {
 	let parent = input.parentElement
 	let grandParent = parent?.parentElement
+	let value = parent?.getAttribute("data-property-date-value") || ""
 
 	if (!grandParent) return
 
@@ -159,6 +157,10 @@ export const updateDateTimeInput = (input: HTMLInputElement, plugin: PrettyPrope
 	let propName
 	if (propKey) {
 		propName = plugin.app.metadataTypeManager.getPropertyInfo(propKey.toLowerCase())?.name || propKey
+	}
+	if (!propName) {
+		propName = grandParent.getAttribute("data-property") || ""
+		propName = propName?.replace("note.", "")
 	}
 
 	if (!propName) {
@@ -215,8 +217,17 @@ export const updateDateTimeInput = (input: HTMLInputElement, plugin: PrettyPrope
 			} else if (!existingCustomDateElement && customDate != "Invalid date") {
 				let customDateEl = createSpan()
 				customDateEl.classList.add("custom-date")
-				customDateEl.onclick = () => {
-					input.focus()
+				customDateEl.onclick = (e) => {
+					if (input.classList.contains("date-input")) {
+						// New version
+						let firstSegment = input.querySelector(".date-input-segment:first-child")
+						if (firstSegment instanceof HTMLElement) {
+							rendered?.dateInput?.setSelectedIndex(0)
+							rendered?.dateInput?.handleMouseDown(e)
+						}
+					} else {
+						input.focus()
+					}
 				}
 
 

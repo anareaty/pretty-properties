@@ -1311,6 +1311,7 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
 
 .bases-table-cell .metadata-input-longtext,
 .bases-table-cell .value-list-element {
+  margin: var(--input-padding);
   line-height: normal;
 }
 
@@ -1363,16 +1364,7 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
 
 
 
-.pp-pill-padding-all .date-input,
-.pp-pill-padding-colored:not(.date-past-default) div[data-relative-date="past"] .date-input,
-.pp-pill-padding-colored:not(.date-present-default) div[data-relative-date="present"] .date-input,
-.pp-pill-padding-colored:not(.date-future-default) div[data-relative-date="future"] .date-input,
-.pp-pill-padding-non-transparent:not(.date-past-default) div[data-relative-date="past"] .date-input,
-.pp-pill-padding-non-transparent:not(.date-present-default) div[data-relative-date="present"] .date-input,
-.pp-pill-padding-non-transparent:not(.date-future-default) div[data-relative-date="future"] .date-input {
-  padding: 0 var(--tag-padding-x);
-  margin-left: 8px;
-}
+
 
 
 
@@ -2094,5 +2086,54 @@ button.longtext-color-button:hover {
 
 
 
+
+
+
+
+
+.metadata-property-value .date-input,
+.date-input + .custom-date {
+  margin: var(--input-padding);
+  padding: 0;
+}
+
+.pp-pill-padding-none .date-input,
+.pp-pill-padding-none .date-input + .custom-date {
+  padding: 0;
+}
+
+.pp-pill-padding-all .date-input,
+.pp-pill-padding-colored:not(.date-past-default) div[data-relative-date="past"] .date-input,
+.pp-pill-padding-colored:not(.date-present-default) div[data-relative-date="present"] .date-input,
+.pp-pill-padding-colored:not(.date-future-default) div[data-relative-date="future"] .date-input,
+.pp-pill-padding-non-transparent:not(.date-past-default) div[data-relative-date="past"] .date-input,
+.pp-pill-padding-non-transparent:not(.date-present-default) div[data-relative-date="present"] .date-input,
+.pp-pill-padding-non-transparent:not(.date-future-default) div[data-relative-date="future"] .date-input,
+
+
+
+.pp-pill-padding-all .date-input + .custom-date,
+.pp-pill-padding-colored:not(.date-past-default) div[data-relative-date="past"] .date-input + .custom-date,
+.pp-pill-padding-colored:not(.date-present-default) div[data-relative-date="present"] .date-input + .custom-date,
+.pp-pill-padding-colored:not(.date-future-default) div[data-relative-date="future"] .date-input + .custom-date,
+.pp-pill-padding-non-transparent:not(.date-past-default) div[data-relative-date="past"] .date-input + .custom-date,
+.pp-pill-padding-non-transparent:not(.date-present-default) div[data-relative-date="present"] .date-input + .custom-date,
+.pp-pill-padding-non-transparent:not(.date-future-default) div[data-relative-date="future"] .date-input + .custom-date,
+
+
+
+
+.pp-pill-padding-all .date-value,
+.pp-pill-padding-colored:not(.date-past-default) div[data-relative-date="past"] .date-value,
+.pp-pill-padding-colored:not(.date-present-default) div[data-relative-date="present"] .date-value,
+.pp-pill-padding-colored:not(.date-future-default) div[data-relative-date="future"] .date-value,
+.pp-pill-padding-non-transparent:not(.date-past-default) div[data-relative-date="past"] .date-value,
+.pp-pill-padding-non-transparent:not(.date-present-default) div[data-relative-date="present"] .date-value,
+.pp-pill-padding-non-transparent:not(.date-future-default) div[data-relative-date="future"] .date-value
+
+
+{
+  padding: 0 var(--tag-padding-x);
+}
 
 
