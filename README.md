@@ -331,9 +331,15 @@ Currently the plugin supports two languages: English and Russian, since they are
 - edit file `src/localization/localization.ts` by adding your language to the `locales` object like this:
 
   ```ts
-  const locales: Record<string, LocaleObj> = {
-    en,
-    ru,
-    de
-  };
+import en from 'src/localization/locales/en';
+import ru from 'src/localization/locales/ru';
+import de from 'src/localization/locales/de';
+
+type LocaleObj = Record<string, string>
+
+const locales: Record<string, LocaleObj> = {
+  en,
+  ru,
+  de
+};
   ```
