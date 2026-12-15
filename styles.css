@@ -1995,7 +1995,7 @@ button.longtext-color-button:hover {
 }
 
 .pp-image-buttons-row button:hover {
-  background-color: var(--background-modifier-hover);
+  filter: brightness(95%);
   color: var(--text-muted);
 }
 

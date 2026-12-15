@@ -1,30 +1,20 @@
 import {
 	Plugin,
 	Menu,
-	TFile
+	TFile,
+	requireApiVersion
 } from "obsidian";
 import { 
 	removeColoredTagsStyle,
-	updateAutoHideProps,
-	updateBannerStyles, 
-	updateColoredTagsStyle, 
-	updateCoverStyles, 
-	updateHiddenEmptyProperties, 
-	updateHiddenMetadataContainer, 
-	updateHideMetadataAddButton, 
-	updateHidePropTitle, 
-	updateIconStyles,
-	updateRelativeDateColors,
+	updateAllStyles,
 	updateTheme,
 } from "./updates/updateStyles";
 import { i18n } from "./localization/localization";
 import { PPSettingTab, PPPluginSettings, DEFAULT_SETTINGS } from "./settings/settings";
 import { registerCommands } from "./utils/registerCommands";
-import {updateImagesOnCacheChanged, updateSourcePaths } from "./updates/updateElements";
+import {removeAllExtraElements, updateAllImages, updateAllProperties, updateImagesOnCacheChanged, updateSourcePaths } from "./updates/updateElements";
 import { registerTagFixExtension } from "./extensions/tagFixExtension";
-import { updatePillPaddings } from "./updates/updateStyles";
 import { registerTagPostProcessor } from "./extensions/tagPostProcessor";
-import { updatePropertiesInPropTab } from "./updates/updateStyles";
 import { patchPropertyWidgets } from "./patches/patchWidgets";
 import { patchTagView } from "./patches/patchTagView";
 import { patchMarkdownView } from "./patches/patchMarkdownView";
@@ -36,7 +26,6 @@ import { unPatchWidgets } from "./patches/removePatches";
 import { patchHoverPopover } from "./patches/patchHoverPopover";
 import { API, createApi } from "./utils/createApi";
 import { patchMenu } from "./patches/patchMenu";
-import { updateAfterDisable, updateAfterEnable } from "./utils/reload";
 import { patchEmbed } from "./patches/patchEmbed";
 import { patchMetadataSuggester } from "./patches/patchMetadataSuggester";
 import { patchBaseKanban } from "./patches/patchBaseKanban";
@@ -85,32 +74,8 @@ export default class PrettyPropertiesPlugin extends Plugin {
 		patchMenu(this)
 		patchMetadataSuggester(this)
 
-
-		
-		updateRelativeDateColors(this)
-		updateBannerStyles(this);
-		updateIconStyles(this);
-		updateCoverStyles(this);
-		updatePillPaddings(this)
-		updatePropertiesInPropTab(this)
-		updateHiddenEmptyProperties(this)
-		updateHiddenMetadataContainer(this)
-		updateAutoHideProps(this)
-		updateHidePropTitle(this)
-		updateHideMetadataAddButton(this)
-		updateColoredTagsStyle(this)
+		updateAllStyles(this)
 		updateTheme(this)
-
-
-
-
-
-		
-		
-
-		
-
-		
 		
 		registerCommands(this)
 		
@@ -192,7 +157,7 @@ export default class PrettyPropertiesPlugin extends Plugin {
 
 					if (targetEl.closest(".tag-pane-tag") &&
 					this.settings.enableColoredProperties) {
-						let tagPaneMenuExist = plugins.getPlugin("tag-wrangler")
+						let tagPaneMenuExist = requireApiVersion("1.16.0") || plugins.getPlugin("tag-wrangler")
 						if (!tagPaneMenuExist) {
 							let menu = new Menu();
 							menu.showAtMouseEvent(e)
@@ -241,9 +206,11 @@ export default class PrettyPropertiesPlugin extends Plugin {
 			await migrateColorSettings(this)
 			await migrateCoverProperties(this)
 			trackNNPluginEnabled(this)
-			updateAfterEnable(this)	
+			updateAllProperties(this)
+			updateAllImages(this)			
 		})
 
+		this.app.workspace.trigger("pretty-properties-loaded")
 
 	}
 
@@ -251,7 +218,8 @@ export default class PrettyPropertiesPlugin extends Plugin {
 		unPatchWidgets(this)
 		removeColoredTagsStyle()
 		clearUnusedRenderComponents(this)
-		updateAfterDisable(this)
+		updateAllProperties(this)
+		removeAllExtraElements(this)
 	}
 
 

@@ -330,3 +330,22 @@ export const updateColoredTagsStyle = (plugin: PrettyPropertiesPlugin) => {
 export const removeColoredTagsStyle = () => {
   document.body.classList.remove("colored-tags")
 }
+
+
+
+
+
+export const updateAllStyles = (plugin: PrettyPropertiesPlugin) => {
+  updateRelativeDateColors(plugin)
+  updateBannerStyles(plugin);
+  updateIconStyles(plugin);
+  updateCoverStyles(plugin);
+  updatePillPaddings(plugin)
+  updatePropertiesInPropTab(plugin)
+  updateHiddenEmptyProperties(plugin)
+  updateHiddenMetadataContainer(plugin)
+  updateAutoHideProps(plugin)
+  updateHidePropTitle(plugin)
+  updateHideMetadataAddButton(plugin)
+  updateColoredTagsStyle(plugin)
+}

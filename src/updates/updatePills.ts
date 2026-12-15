@@ -8,6 +8,7 @@ import { updateSelectButton } from "./updateSelectButton";
 import { PillColorSettings } from "src/settings/settings";
 
 
+
 export const getTextLightness = (color: HSL) => {
 	let textLightness = 30
 	if (color.l < 80) textLightness = 20
@@ -487,16 +488,7 @@ export const updateTagPaneTags = (container: HTMLElement, plugin: PrettyProperti
 }
 
 
-export const updateTagPaneTagsAll = (plugin: PrettyPropertiesPlugin) => {
-	let leaves = plugin.app.workspace.getLeavesOfType("tag");
-	for (let leaf of leaves) {
-		let view = leaf.view
-		let container = view.containerEl
-		updateTagPaneTags(container, plugin)
-	}
-	
-	
-}
+
 
 
 

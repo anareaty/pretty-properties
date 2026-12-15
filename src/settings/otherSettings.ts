@@ -1,8 +1,8 @@
 import { Setting, Notice, Platform, Modal, requireApiVersion } from 'obsidian';
 import { i18n } from 'src/localization/localization';
 import { DEFAULT_SETTINGS, PPSettingTab } from 'src/settings/settings';
-import { updateAutoHideProps, updateBannerStyles, updateCoverStyles, updateHiddenEmptyProperties, updateHiddenMetadataContainer, updatePropertiesInPropTab, updateHideMetadataAddButton, updateHidePropTitle, updateIconStyles, updatePillPaddings, updateRelativeDateColors } from 'src/updates/updateStyles';
-import { updateAllImageButtons, updateAllProperties } from 'src/updates/updateElements';
+import { updatePillPaddings, updateAllStyles } from 'src/updates/updateStyles';
+import { updateAllImageButtons, updateAllImages, updateAllProperties } from 'src/updates/updateElements';
 import { updateLongTexts } from 'src/updates/updatePills';
 
 
@@ -194,18 +194,9 @@ export const getOtherSettingsDefinitions = (tab: PPSettingTab) => {
         
                                         plugin.settings = newSettings
                                         await plugin.saveSettings();
-                                        updateRelativeDateColors(plugin)
-                                        updateBannerStyles(plugin);
-                                        updateIconStyles(plugin);
-                                        updateCoverStyles(plugin);
-                                        updatePillPaddings(plugin)
-                                        updatePropertiesInPropTab(plugin)
-                                        updateHiddenEmptyProperties(plugin)
-                                        updateHiddenMetadataContainer(plugin)
-                                        updateAutoHideProps(plugin)
-                                        updateHidePropTitle(plugin)
-                                        updateHideMetadataAddButton(plugin)
+                                        updateAllStyles(plugin)
                                         updateAllProperties(plugin)
+                                        updateAllImages(plugin)
                                     }
                                 }
                             }
@@ -226,18 +217,9 @@ export const getOtherSettingsDefinitions = (tab: PPSettingTab) => {
                     .onClick(async () => {
                         plugin.settings = Object.assign({}, DEFAULT_SETTINGS);
                         await plugin.saveSettings();
-                        updateRelativeDateColors(plugin)
-                        updateBannerStyles(plugin);
-                        updateIconStyles(plugin);
-                        updateCoverStyles(plugin);
-                        updatePillPaddings(plugin)
-                        updatePropertiesInPropTab(plugin)
-                        updateHiddenEmptyProperties(plugin)
-                        updateHiddenMetadataContainer(plugin)
-                        updateAutoHideProps(plugin)
-                        updateHidePropTitle(plugin)
-                        updateHideMetadataAddButton(plugin)
+                        updateAllStyles(plugin)
                         updateAllProperties(plugin)
+                        updateAllImages(plugin)
                         if (requireApiVersion("1.13.0")) {
                             tab.update()			
                         }
@@ -423,18 +405,9 @@ export const showOtherSettings = (settingTab: PPSettingTab) => {
 
                                 plugin.settings = newSettings
                                 await plugin.saveSettings();
-                                updateRelativeDateColors(plugin)
-                                updateBannerStyles(plugin);
-                                updateIconStyles(plugin);
-                                updateCoverStyles(plugin);
-                                updatePillPaddings(plugin)
-                                updatePropertiesInPropTab(plugin)
-                                updateHiddenEmptyProperties(plugin)
-                                updateHiddenMetadataContainer(plugin)
-                                updateAutoHideProps(plugin)
-                                updateHidePropTitle(plugin)
-                                updateHideMetadataAddButton(plugin)
+                                updateAllStyles(plugin)
                                 updateAllProperties(plugin)
+                                updateAllImages(plugin)
                             }
                         }
                     }
@@ -457,18 +430,9 @@ export const showOtherSettings = (settingTab: PPSettingTab) => {
             .onClick(async () => {
                 plugin.settings = Object.assign({}, DEFAULT_SETTINGS);
                 await plugin.saveSettings();
-                updateRelativeDateColors(plugin)
-                updateBannerStyles(plugin);
-                updateIconStyles(plugin);
-                updateCoverStyles(plugin);
-                updatePillPaddings(plugin)
-                updatePropertiesInPropTab(plugin)
-                updateHiddenEmptyProperties(plugin)
-                updateHiddenMetadataContainer(plugin)
-                updateAutoHideProps(plugin)
-                updateHidePropTitle(plugin)
-                updateHideMetadataAddButton(plugin)
+                updateAllStyles(plugin)
                 updateAllProperties(plugin)
+                updateAllImages(plugin)
                 settingTab.display();
                 new Notice(i18n.t("CLEAR_SETTINGS_NOTICE"))
             }))

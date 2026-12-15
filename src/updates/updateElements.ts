@@ -1,25 +1,20 @@
-import { TFile, CachedMetadata, MarkdownView, BasesView, HoverPopover, requireApiVersion, setIcon, Platform } from "obsidian";
+import { TFile, CachedMetadata, MarkdownView, BasesView, HoverPopover, requireApiVersion, setIcon, Platform, View } from "obsidian";
 import PrettyPropertiesPlugin from "src/main";
 import { renderCover, updateCoverForView } from "./updateCovers";
 import { renderIcon } from "./updateIcons";
-import { updateSettingPills, updateTagPaneTagsAll } from "./updatePills";
 import { renderBanner } from "./updateBanners";
 import { getNestedProperty } from "../utils/propertyUtils";
 import { processTagsInPreviewElement } from "src/extensions/tagPostProcessor";
-import { updateWidgets } from "src/patches/patchWidgets";
 import { CardsBasesView, processBaseCardProperties } from "src/patches/patchBaseCards";
 import { ListBasesView, processBaseListProperties } from "src/patches/patchBaseList";
-import { processBaseTableCellTags, TableBasesView } from "src/patches/patchBaseTable";
-import { AliasesPropertyWidgetComponent, 
+import { TableBasesView, updateBaseTableProperties } from "src/patches/patchBaseTable";
+import { 
     BasesView as BasesLeafView, 
-    CanvasView, 
-    DatePropertyWidgetComponentBase,  
+    CanvasView,   
     EmbeddedEditorView,  
     EmbedMarkdownComponent,  
     MetadataEditor, 
-    MultitextPropertyWidgetComponent,  
-    TagsPropertyWidgetComponent, 
-    TextPropertyWidgetComponent
+    WidgetEditorView
 } from "@obsidian-typings/obsidian-public-latest";
 import { updateTags } from "src/extensions/tagFixExtension";
 import { KanbanBasesView, processBaseKanbanProperties } from "src/patches/patchBaseKanban";
@@ -27,6 +22,7 @@ import { selectCoverImage } from "src/utils/imageUtils";
 import { IconSuggestModal } from "src/modals/iconSuggestModal";
 import { BannerSuggestModal } from "src/modals/bannerSuggestModal";
 import { i18n } from "src/localization/localization";
+import { TagViewExtended, updateTagPaneTagDoms } from "src/patches/patchTagView";
 
 
 interface Popover extends HoverPopover {
@@ -35,142 +31,92 @@ interface Popover extends HoverPopover {
 
 
 
-export const updateAllProperties = (plugin:PrettyPropertiesPlugin) => { 
-
-    
 
 
+const updateMetadataEditorForView = (view: View | WidgetEditorView, plugin:PrettyPropertiesPlugin) => {
+    if ("metadataEditor" in view) {
+        (view.metadataEditor as MetadataEditor)?.rendered?.forEach(p => {
+            p.renderProperty(p.entry, !0)
+        })
+    }
+}
+
+
+
+const updateAllPropertiesForFileView = (view: MarkdownView | WidgetEditorView, plugin:PrettyPropertiesPlugin) => {
+    updateMetadataEditorForView(view, plugin)
+    processTagsInPreviewElement(view.containerEl, plugin)
+
+    if (view.editor) {
+        const editorView = view.editor.cm
+        //@ts-expect-error
+        editorView?.dispatch({
+            effects: [updateTags.of(null)]
+        })
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Updates properties in all active views. 
+
+export const updateAllProperties = (plugin:PrettyPropertiesPlugin) => {
 
     let mdLeaves = plugin.app.workspace.getLeavesOfType("markdown");
     for (let leaf of mdLeaves) {
         let view = leaf.view
-
         if (view instanceof MarkdownView) {
-            view.metadataEditor?.rendered?.forEach(p => {
-                p.renderProperty(p.entry, !0)
-            })
-
-            updateImagesForView(view, plugin);
-            processTagsInPreviewElement(view.containerEl, plugin)
-            
-            let state = view.getState()
-
-            if (state.mode == "source") {
-                const editorView = view.editor.cm
-
-                //@ts-expect-error
-                editorView.dispatch({
-                    effects: [updateTags.of(null)]
-                })
-            }
+            updateAllPropertiesForFileView(view, plugin)
         }
     }
 
-
-
-    
     let canvasLeaves = plugin.app.workspace.getLeavesOfType("canvas");
     for (let leaf of canvasLeaves) {
         let view = leaf.view as CanvasView
-
         view.canvas?.nodes?.forEach(node => {
             let nodeView = node.child
             if (nodeView) {
-                //@ts-ignore
-                (nodeView.metadataEditor as MetadataEditor)?.rendered?.forEach(p => {
-                    p.renderProperty(p.entry, !0)
-                })
-
-                updateCoverForView(nodeView, plugin);
-                processTagsInPreviewElement(nodeView.containerEl, plugin)
-
-                if (nodeView.editor) {
-                    const editorView = nodeView.editor.cm
-
-
-
-
-
-                   
-                    //@ts-expect-error
-                    editorView.dispatch({
-                        effects: [updateTags.of(null)]
-                    })
-
-
-
-
-
-
-                    
-                }
+                updateAllPropertiesForFileView(nodeView, plugin)
             }
         })
+    }
+
+    let fpLeaves = plugin.app.workspace.getLeavesOfType("file-properties");
+    for (let leaf of fpLeaves) {
+        let view = leaf.view
+        updateMetadataEditorForView(view, plugin)
+    }
+
+    let tagLeaves = plugin.app.workspace.getLeavesOfType("tag");
+    for (let leaf of tagLeaves) {
+        let view = leaf.view as TagViewExtended
+        updateTagPaneTagDoms(view, plugin)
     }
 
 
     let baseLeaves = plugin.app.workspace.getLeavesOfType("bases");
     for (let leaf of baseLeaves) {
-
         let view = leaf.view as BasesLeafView
-
-        
-
-        
         let baseView = view.controller?.view
 
         if (baseView instanceof BasesView) {
-          
-
-
             if (requireApiVersion("1.10.0")) {
                 let baseViewType = baseView.type
 
                 if (baseViewType == "table") {
-
                     let tableBaseView = baseView as unknown as TableBasesView
-    
-                    
-                    for (let row of tableBaseView.rows) {
-                        for (let cell of row.cells) {
-    
-    
-                            let propertyEditor = cell.renderer.propertyEditor
-    
-                            if (propertyEditor) {
-                                let type = cell.renderer.inferredType.type
-                                let value: string | string[] | number | boolean | null | undefined
-                                
-                                let ctx = {
-                                    key: cell.prop.replace("note.", ""),
-                                    sourcePath: cell.renderer.entry.file.path
-                                }
-                                
-                                if (propertyEditor.type == "multitext" || propertyEditor.type == "tags" || propertyEditor.type == "aliases") {
-                                    let rendered = propertyEditor as MultitextPropertyWidgetComponent | AliasesPropertyWidgetComponent | TagsPropertyWidgetComponent
-                                    value = rendered.multiselect?.values
-                                } else if (propertyEditor.type == "text" || propertyEditor.type == "date" || propertyEditor.type == "datetime") {
-                                    let rendered = propertyEditor as TextPropertyWidgetComponent | DatePropertyWidgetComponentBase
-                                    value = rendered.value
-                                } else if (propertyEditor.type == "number" || propertyEditor.type == "checkbox") {
-                                    value = cell.renderer.val
-                                } 
-    
-    
-                                
-    
-                            
-                                updateWidgets(type, propertyEditor, [cell.renderer.el, value, ctx], plugin)
-    
-    
-    
-                                
-    
-                            } else {
-                                processBaseTableCellTags(cell, plugin)
-                            }
-                        }
-                    }
+                    updateBaseTableProperties(tableBaseView, plugin)
                 }
     
                 else if (baseViewType == "cards") {
@@ -188,20 +134,44 @@ export const updateAllProperties = (plugin:PrettyPropertiesPlugin) => {
                     processBaseListProperties(listBaseView, plugin)
                 }
             }
-
-            
         }
+    }
+}
 
-        
-        
 
-        
-        
+
+
+export const updateAllImages = (plugin:PrettyPropertiesPlugin) => {
+    let mdLeaves = plugin.app.workspace.getLeavesOfType("markdown");
+        for (let leaf of mdLeaves) {
+        let view = leaf.view
+        if (view instanceof MarkdownView) {
+            updateImagesForView(view, plugin);
+        } 
     }
 
-    updateTagPaneTagsAll(plugin)
-    updateSettingPills(plugin)
+    let canvasLeaves = plugin.app.workspace.getLeavesOfType("canvas");
+    for (let leaf of canvasLeaves) {
+        let view = leaf.view as CanvasView
+        view.canvas?.nodes?.forEach(node => {
+            let nodeView = node.child
+            if (nodeView) {
+                updateCoverForView(nodeView, plugin);
+            }
+        })
+    }
 }
+
+
+
+
+
+
+
+
+
+
+
 
 
 

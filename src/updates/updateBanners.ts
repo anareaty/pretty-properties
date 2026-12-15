@@ -129,10 +129,6 @@ export const renderBanner = async (
 
 
 
-
-
-
-
         contentEl.classList.add("has-banner")
         bannerDiv.setAttribute("data-position", positionString)
         bannerDiv.setCssProps({

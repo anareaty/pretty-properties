@@ -2,7 +2,8 @@ import PrettyPropertiesPlugin from "src/main";
 import { around, dedupe } from "monkey-around";
 import { processTagsInPreviewElement } from "src/extensions/tagPostProcessor";
 import { BasesView, BasesViewRegistration } from "obsidian";
-import { BasesPluginInstance, PropertyWidgetComponentBase } from "@obsidian-typings/obsidian-public-latest";
+import { AliasesPropertyWidgetComponent, BasesPluginInstance, DatePropertyWidgetComponentBase, MultitextPropertyWidgetComponent, PropertyWidgetComponentBase, TagsPropertyWidgetComponent, TextPropertyWidgetComponent } from "@obsidian-typings/obsidian-public-latest";
+import { updateWidgets } from "./patchWidgets";
 
 
 
@@ -70,5 +71,44 @@ export const patchBaseTable = (plugin: PrettyPropertiesPlugin) => {
 export const processBaseTableCellTags = (cell: TableCell, plugin: PrettyPropertiesPlugin) => {
     if (cell.prop == "file.tags" || cell.prop.startsWith("formula.")) {
         processTagsInPreviewElement(cell.el, plugin)
+    }
+}
+
+
+
+
+
+export const updateBaseTableProperties = (view: TableBasesView, plugin: PrettyPropertiesPlugin) => {
+    for (let row of view.rows) {
+        for (let cell of row.cells) {
+
+            let propertyEditor = cell.renderer.propertyEditor
+
+            if (propertyEditor) {
+                let type = cell.renderer.inferredType.type
+                let value: string | string[] | number | boolean | null | undefined
+                
+                let ctx = {
+                    key: cell.prop.replace("note.", ""),
+                    sourcePath: cell.renderer.entry.file.path
+                }
+                
+                if (propertyEditor.type == "multitext" || propertyEditor.type == "tags" || propertyEditor.type == "aliases") {
+                    let rendered = propertyEditor as MultitextPropertyWidgetComponent | AliasesPropertyWidgetComponent | TagsPropertyWidgetComponent
+                    value = rendered.multiselect?.values
+                } else if (propertyEditor.type == "text" || propertyEditor.type == "date" || propertyEditor.type == "datetime") {
+                    let rendered = propertyEditor as TextPropertyWidgetComponent | DatePropertyWidgetComponentBase
+                    value = rendered.value
+                } else if (propertyEditor.type == "number" || propertyEditor.type == "checkbox") {
+                    value = cell.renderer.val
+                } 
+
+                updateWidgets(type, propertyEditor, [cell.renderer.el, value, ctx], plugin)
+
+
+            } else {
+                processBaseTableCellTags(cell, plugin)
+            }
+        }
     }
 }

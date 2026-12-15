@@ -6,10 +6,27 @@ import { TagView } from "@obsidian-typings/obsidian-public-latest";
 
 
 
-interface TagViewExtended extends TagView {
+export interface TagViewExtended extends TagView {
   requestUpdateTags: () => unknown,
   tagDoms: Record<string, {el: HTMLElement}>
 }
+
+
+
+export const updateTagPaneTagDoms = (view: TagViewExtended, plugin: PrettyPropertiesPlugin) => {
+
+  let tagDoms = view.tagDoms
+  if (!tagDoms) return
+
+  Object.keys(tagDoms).forEach((tag: string) => {
+  let tagEl = tagDoms[tag]?.el
+
+    if (tagEl) {
+        updateTagPaneTags(tagEl, plugin)
+    }
+  })
+}
+
 
 
 export const patchTagView = (plugin: PrettyPropertiesPlugin) => {
@@ -32,15 +49,7 @@ export const patchTagView = (plugin: PrettyPropertiesPlugin) => {
             }
 
             view.updateTags()
-            let tagDoms = view.tagDoms
-
-            Object.keys(tagDoms).forEach((tag: string) => {
-              let tagEl = tagDoms[tag]?.el
-
-              if (tagEl) {
-                updateTagPaneTags(tagEl, plugin)
-              }
-            })
+            updateTagPaneTagDoms(view, plugin)
 
             return view
           })
