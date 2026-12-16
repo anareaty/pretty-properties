@@ -49,6 +49,7 @@ export default class PrettyPropertiesPlugin extends Plugin {
 	settingTab: PPSettingTab
 	activeRenderComponents: MarkdownRenderChild[]
 	activeSuggest: CustomPropertySuggester
+	pendingDataSendToNN: Set<string>
 
 
 	async onload() {
@@ -61,6 +62,7 @@ export default class PrettyPropertiesPlugin extends Plugin {
 		i18n.setLocale();
 		this.activeRenderComponents = []
 		this.patches = {}
+		this.pendingDataSendToNN = new Set()
 
 		patchPropertyWidgets(this)
 		patchTagView(this)

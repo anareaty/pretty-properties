@@ -9,6 +9,7 @@ import { propertyColorSaveCallback } from "src/menus/selectColorMenus";
 import { getPropertyType } from "./propertyUtils";
 import { Plugins } from "@obsidian-typings/obsidian-public-latest";
 import { i18n } from "src/localization/localization";
+import { getTextLightness } from "src/updates/updatePills";
 
 export interface NNPlugin extends Plugin {
     api: NotebookNavigatorAPI,
@@ -67,10 +68,12 @@ export const registerNNEvents = (plugin: PrettyPropertiesPlugin) => {
     if (!nnApi) return
 
     plugin.registerEvent(nnApi.on("property-changed", (data: { nodeId: string, metadata: PropertyMetadata | null }) => {
+        if (plugin.pendingDataSendToNN.has(data.nodeId)) return
         void setPPcolorsFromNN(data, nnApi, plugin)
     }))
 
     plugin.registerEvent(nnApi.on("tag-changed", (data: { tag: string, metadata: TagMetadata | null }) => {
+        if (plugin.pendingDataSendToNN.has(data.tag)) return
         void setPPcolorsFromNN(data, nnApi, plugin)
     }))
 }
@@ -160,7 +163,16 @@ const setPPcolorsFromNN = async (
 
 
 
-
+const themeColors = [
+    "red",
+    "orange",
+    "yellow",
+    "green",
+    "cyan",
+    "blue",
+    "purple",
+    "pink"
+  ]
 
 
 
@@ -178,77 +190,79 @@ export const setNotebookNavigatorColors = async (
     let pillColor = pillColorSettings["pillColor"]
     let textColor = pillColorSettings["textColor"]
 
-    await setNotebookNavigatorColor(pillColor, propName, propVal, "pillColor", nnApi)
-    await setNotebookNavigatorColor(textColor, propName, propVal, "textColor", nnApi)
+    if ((textColor == undefined || textColor == "default")) {
+        if (themeColors.find(c => c == pillColor) || pillColor == "accent") {
+            textColor = pillColor
+        } else if (pillColor && typeof pillColor != "string") {
+            let textLightness = getTextLightness(pillColor)
+            textColor = {h: pillColor.h, s: pillColor.s, l: textLightness}
+        }
+    } 
+  await setNotebookNavigatorColor(pillColor, textColor, propName, propVal, nnApi, plugin)
 }
 
 
 
 
-export const setNotebookNavigatorColor = async (
-    color: string | HSL | undefined, 
-    propName: string, 
-    propVal: string, 
-    colorType: string, 
-    nnApi: NotebookNavigatorAPI
-) => {
+const computeNotebookNavigatorColor = (color: string | HSL | undefined, colorType: string) => {
+  let computedColor = null
 
-
-  let themeColors = [
-    "red",
-    "orange",
-    "yellow",
-    "green",
-    "cyan",
-    "blue",
-    "purple",
-    "pink"
-  ]
-
-  let meta: Record<string, string | null> = {}
-
-  if (typeof color == "string" && themeColors.find(c => c == color)) {
+  if (typeof color == "string" && themeColors.find((c) => c == color)) {
     if (colorType == "pillColor") {
-      meta.backgroundColor = "rgba(var(--color-" + color + "-rgb), 0.15)"
+      computedColor = "rgba(var(--color-" + color + "-rgb), 0.15)";
     } else if (colorType == "textColor") {
-      meta.color = "rgba(var(--color-" + color + "-rgb), 1)"
+      computedColor = "rgba(var(--color-" + color + "-rgb), 1)";
     }
   } else if (color == "accent") {
     if (colorType == "pillColor") {
-      meta.backgroundColor = "hsla(var(--interactive-accent-hsl), 0.15)"
+      computedColor = "hsla(var(--interactive-accent-hsl), 0.15)";
     } else if (colorType == "textColor") {
-      meta.color = "var(--text-accent)"
+      computedColor = "var(--text-accent)";
     }
-  } 
-
-  else if (color && typeof color != "string") {
+  } else if (color && typeof color != "string") {
     let hslString = color.h + " ," + color.s + "% ," + color.l + "%";
-    if (colorType == "pillColor") {
-      meta.backgroundColor = "hsl(" + hslString + ")"
-    } else if (colorType == "textColor") {
-        let hslStringText = color.h + " ," + color.s + "% ," + color.l + "%";
-        meta.color = "hsl(" + hslStringText + ")"
-    }
+    computedColor = "hsl(" + hslString + ")";
+  } else {
+    computedColor = null;
   }
-  
-  else {
-    if (colorType == "pillColor") {
-      meta.backgroundColor = null
-    } else if (colorType == "textColor") {
-      meta.color = null
+  return computedColor
+}
+
+
+
+export const setNotebookNavigatorColor = async (
+    pillColor: string | HSL | undefined, 
+    textColor: string | HSL | undefined,
+    propName: string, 
+    propVal: string, 
+    nnApi: NotebookNavigatorAPI,
+    plugin: PrettyPropertiesPlugin
+) => {
+
+    let meta: Record<string, string | null> = {
+        color: computeNotebookNavigatorColor(textColor, "textColor"),
+        backgroundColor: computeNotebookNavigatorColor(pillColor, "pillColor")
     }
-  }
 
     if (propName == "tags") {
-    await nnApi.metadata.setTagMeta(propVal, meta)
-    } 
-
-    let propId = nnApi.propertyNodes.buildValue(propName, propVal)
-    if (propId) {
-        await nnApi.metadata.setPropertyMeta(propId, meta)
+        plugin.pendingDataSendToNN.add(propVal)
+        try {
+            await nnApi.metadata.setTagMeta(propVal, meta);
+        } finally {
+            plugin.pendingDataSendToNN.delete(propVal)
+        }
     }
-    
-  
+
+    let propId = nnApi.propertyNodes.buildValue(propName, propVal);
+
+    if (propId) {
+        plugin.pendingDataSendToNN.add(propId)
+        try {
+            await nnApi.metadata.setPropertyMeta(propId, meta);
+        } finally {
+            plugin.pendingDataSendToNN.delete(propId)
+        }
+    }
 }
 
 
@@ -308,7 +322,6 @@ const convertHexToHSL = (hex: string): HSL | undefined => {
 
 
 export const exportColorsToNN = async (plugin: PrettyPropertiesPlugin) => {
-    let colors = ["red", "orange", "yellow", "green", "cyan", "blue", "purple", "pink", "accent"]
     let propertyColors = plugin.settings.propertyColors
     let coloredProps = Object.keys(propertyColors)
 
@@ -318,13 +331,9 @@ export const exportColorsToNN = async (plugin: PrettyPropertiesPlugin) => {
 
         for (let propVal of propValues) {
             let colorSettingsObj = propObj[propVal]!
-            if (colors.find(c => c == colorSettingsObj.pillColor) && (colorSettingsObj.textColor == "default" || !colorSettingsObj.textColor)) {
-            colorSettingsObj.textColor = colorSettingsObj.pillColor
-            }
             await setNotebookNavigatorColors(colorSettingsObj, propName, propVal, plugin)
         } 
     }
-
     new Notice(i18n.t("ALL_COLORS_EXPORTED"))
 }
 
