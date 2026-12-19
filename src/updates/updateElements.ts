@@ -525,8 +525,7 @@ const renderImageButtons = (bannerPropVal: unknown, iconPropVal:unknown, hasCove
     existingButtonsRow?.remove()
   
     if (plugin.settings.enableImageButtons) {
-      let buttonsRow = document.createElement("div")
-      buttonsRow.classList.add("pp-image-buttons-row")
+      let buttonsRow = createEl("div", {cls: "pp-image-buttons-row"})
   
       if (!bannerPropVal && plugin.settings.enableBanner && plugin.settings.bannerProperty) {
         let addBannerButton = buttonsRow.createEl("button")

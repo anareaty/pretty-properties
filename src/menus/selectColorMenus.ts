@@ -4,7 +4,7 @@ import { i18n } from "src/localization/localization";
 import { ColorPickerModal } from "src/modals/colorPickerModal";
 import { updateRelativeDateColors } from "src/updates/updateStyles";
 import { updateAllProperties } from "src/updates/updateElements";
-import { PillColorSettings } from "src/settings/settings";
+import { PillColorSettings, settingTabUpdate } from "src/settings/settings";
 import { setNotebookNavigatorColors } from "src/utils/nn_integration";
 
 
@@ -30,12 +30,10 @@ export const propertyColorSaveCallback = async (
     setFromNN?: boolean
 ) => {
     if (!plugin.settings.propertyColors[propName]) plugin.settings.propertyColors[propName] = {}
-    plugin.settings.propertyColors[propName][propVal] = pillColorSettings
+    plugin.settings.propertyColors[propName]![propVal] = pillColorSettings
     await plugin.saveSettings();
     updateAllProperties(plugin)
-    if (requireApiVersion("1.13.0")) {
-        plugin.settingTab?.update()			
-    }
+    settingTabUpdate(plugin.settingTab)
 
     if (!setFromNN) {
         void setNotebookNavigatorColors(pillColorSettings, propName, propVal, plugin)
@@ -54,9 +52,7 @@ export const dateColorSaveCallback = async (
     plugin.settings.dateColors[relativeVal] = pillColorSettings
     await plugin.saveSettings();
     updateAllProperties(plugin)
-    if (requireApiVersion("1.13.0")) {
-        plugin.settingTab?.update()			
-    }
+    settingTabUpdate(plugin.settingTab)
     updateRelativeDateColors(plugin) 
 }
 

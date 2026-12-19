@@ -1,6 +1,6 @@
 import { Setting, Notice, Platform, Modal, requireApiVersion } from 'obsidian';
 import { i18n } from 'src/localization/localization';
-import { DEFAULT_SETTINGS, PPSettingTab } from 'src/settings/settings';
+import { DEFAULT_SETTINGS, PPSettingTab, legacySettingsDisplay } from 'src/settings/settings';
 import { updatePillPaddings, updateAllStyles } from 'src/updates/updateStyles';
 import { updateAllImageButtons, updateAllImages, updateAllProperties } from 'src/updates/updateElements';
 import { updateLongTexts } from 'src/updates/updatePills';
@@ -433,7 +433,7 @@ export const showOtherSettings = (settingTab: PPSettingTab) => {
                 updateAllStyles(plugin)
                 updateAllProperties(plugin)
                 updateAllImages(plugin)
-                settingTab.display();
+                legacySettingsDisplay(settingTab);
                 new Notice(i18n.t("CLEAR_SETTINGS_NOTICE"))
             }))
 }

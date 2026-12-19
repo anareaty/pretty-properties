@@ -4,7 +4,7 @@ import {
 	updateBannerStyles,  
 	updateIconStyles
 } from 'src/updates/updateStyles';
-import { PPSettingTab } from 'src/settings/settings';
+import { PPSettingTab, legacySettingsDisplay } from 'src/settings/settings';
 import { updateAllBanners } from 'src/updates/updateBanners';
 
 
@@ -232,7 +232,7 @@ export const showBannerSettings = (settingTab: PPSettingTab) => {
             .onChange(async (value) => {
                 plugin.settings.enableBanner = value
                 await plugin.saveSettings();
-                settingTab.display();
+                legacySettingsDisplay(settingTab);
                 updateAllBanners(plugin);
                 updateBannerStyles(plugin);
             }));

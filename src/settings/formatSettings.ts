@@ -1,7 +1,7 @@
 import { Setting, requireApiVersion } from 'obsidian';
 import { i18n } from 'src/localization/localization';
 import { updateAllProperties } from 'src/updates/updateElements';
-import { PPSettingTab } from 'src/settings/settings';
+import { PPSettingTab, legacySettingsDisplay } from 'src/settings/settings';
 import {PropertyNameSuggest} from "../utils/propertyNameSuggester";
 import {enhanceFormatTextArea} from "../utils/settingsHelper";
 import { AddPropertyModal, FormatTemplateModal } from 'src/modals/settingItemModals';
@@ -231,7 +231,7 @@ export const showFormatSettingsTab = (settingTab: PPSettingTab) => {
         .onChange(async (value) => {
             plugin.settings.enableCustomDateFormat = value
             await plugin.saveSettings();
-            settingTab.display();
+            legacySettingsDisplay(settingTab);
             updateAllProperties(plugin);
         }));
 
@@ -248,7 +248,7 @@ export const showFormatSettingsTab = (settingTab: PPSettingTab) => {
             .onChange(async (value) => {
                 plugin.settings.enableCustomDateFormatInBases = value
                 await plugin.saveSettings();
-                settingTab.display();
+                legacySettingsDisplay(settingTab);
                 updateAllProperties(plugin);
         }));
 
@@ -310,7 +310,7 @@ export const showFormatSettingsTab = (settingTab: PPSettingTab) => {
         .onChange(async (value) => {
             plugin.settings.showFormattingsForEmptyProperties = value
             await plugin.saveSettings();
-            settingTab.display();
+            legacySettingsDisplay(settingTab);
             updateAllProperties(plugin);
         }));
 
@@ -328,7 +328,7 @@ export const showFormatSettingsTab = (settingTab: PPSettingTab) => {
             .onClick(async () => {
                 plugin.settings.showExtraFormattings = !plugin.settings.showExtraFormattings
                 await plugin.saveSettings()
-                settingTab.display()
+                legacySettingsDisplay(settingTab)
             })
         }
     );
@@ -354,7 +354,7 @@ export const showFormatSettingsTab = (settingTab: PPSettingTab) => {
             .onClick(async () => {
                 plugin.settings.showMdProperties = !plugin.settings.showMdProperties
                 await plugin.saveSettings()
-                settingTab.display()
+                legacySettingsDisplay(settingTab)
             })
         }
     );
@@ -408,7 +408,7 @@ const showFormatSettings = (settingTab: PPSettingTab) => {
             .onClick(async () => {
                 delete plugin.settings.propertyFormats[property]
                 await plugin.saveSettings()
-                settingTab.display();
+                legacySettingsDisplay(settingTab);
                 updateAllProperties(plugin)
             })
         )
@@ -448,7 +448,7 @@ const showFormatSettings = (settingTab: PPSettingTab) => {
 						format: ""
 					}
                     await plugin.saveSettings()
-                    settingTab.display();
+                    legacySettingsDisplay(settingTab);
                 }
             })
         )
@@ -481,7 +481,7 @@ const showMdPropsList = (settingTab: PPSettingTab) => {
                 plugin.settings.markdownProperties = plugin.settings.markdownProperties.filter((p) => p != property)
                 await plugin.saveSettings();
                 updateAllProperties(plugin);
-                settingTab.display();
+                legacySettingsDisplay(settingTab);
             })
         )
     }
@@ -519,7 +519,7 @@ const showMdPropsList = (settingTab: PPSettingTab) => {
                     plugin.settings.markdownProperties.push(newProperty)
                     await plugin.saveSettings()
                     updateAllProperties(plugin);
-                    settingTab.display();
+                    legacySettingsDisplay(settingTab);
                 }
             })
         )

@@ -1,7 +1,7 @@
 import { Menu, Setting, moment, requireApiVersion } from 'obsidian';
 import { i18n } from 'src/localization/localization';
 import { updateAllProperties } from 'src/updates/updateElements';
-import { PPSettingTab, PillColorSettings } from 'src/settings/settings';
+import { PPSettingTab, PillColorSettings, legacySettingsDisplay } from 'src/settings/settings';
 import { showColoredListSettings } from './coloredListSettings';
 import { setPillStyles } from 'src/updates/updatePills';
 import { propertyColorSaveCallback, setColorMenuItems, setDateColorMenuItems } from 'src/menus/selectColorMenus';
@@ -406,7 +406,7 @@ export const showColorSettings = (settingTab: PPSettingTab) => {
             .onClick(async () => {
                 plugin.settings.showColorSettings = !plugin.settings.showColorSettings
                 await plugin.saveSettings()
-                settingTab.display()
+                legacySettingsDisplay(settingTab)
             })
         }
     );
@@ -527,7 +527,7 @@ export const showColorSettings = (settingTab: PPSettingTab) => {
             .onClick(async () => {
                 plugin.settings.showThemeColors = !plugin.settings.showThemeColors
                 await plugin.saveSettings()
-                settingTab.display()
+                legacySettingsDisplay(settingTab)
             })
         }
     );
@@ -580,7 +580,7 @@ export const showColorSettings = (settingTab: PPSettingTab) => {
             .onClick(async () => {
                 plugin.settings.showExtraColors = !plugin.settings.showExtraColors
                 await plugin.saveSettings()
-                settingTab.display()
+                legacySettingsDisplay(settingTab)
             })
         }
     );
@@ -637,7 +637,7 @@ export const showColorSettings = (settingTab: PPSettingTab) => {
                         }
 
                         await plugin.saveSettings();
-                        settingTab.display();
+                        legacySettingsDisplay(settingTab);
                     }),
             )
             .addExtraButton((button) =>
@@ -660,7 +660,7 @@ export const showColorSettings = (settingTab: PPSettingTab) => {
                         
 
                         await plugin.saveSettings();
-                        settingTab.display();
+                        legacySettingsDisplay(settingTab);
                     }),
             )
             .addExtraButton((button) =>
@@ -668,7 +668,7 @@ export const showColorSettings = (settingTab: PPSettingTab) => {
                     plugin.settings.extraColors.splice(i, 1);
 
                     await plugin.saveSettings();
-                    settingTab.display();
+                    legacySettingsDisplay(settingTab);
                 }),
             );
 
@@ -709,7 +709,7 @@ export const showColorSettings = (settingTab: PPSettingTab) => {
                             value: {h: 0, s: 0, l: 0}
                         })
                         await plugin.saveSettings()
-                        settingTab.display()
+                        legacySettingsDisplay(settingTab)
                     }
                 }).open()
             })

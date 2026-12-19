@@ -3,7 +3,7 @@ import { i18n } from 'src/localization/localization';
 import {   
     updateCoverStyles
 } from 'src/updates/updateStyles';
-import { PPSettingTab } from 'src/settings/settings';
+import { PPSettingTab, legacySettingsDisplay } from 'src/settings/settings';
 import { updateAllCovers } from 'src/updates/updateCovers';
 import {PropertyNameSuggest} from "../utils/propertyNameSuggester";
 import {enhanceFormatTextArea} from "../utils/settingsHelper";
@@ -442,7 +442,7 @@ export const showCoverSettings = (settingTab: PPSettingTab) => {
             .onChange(async (value) => {
                 plugin.settings.enableCover = value
                 await plugin.saveSettings();
-                settingTab.display();
+                legacySettingsDisplay(settingTab);
                 updateAllCovers(plugin)
                 updateCoverStyles(plugin)
             }));
@@ -487,7 +487,7 @@ export const showCoverSettings = (settingTab: PPSettingTab) => {
                     if (newProperty && !plugin.settings.coverProperties.find(c => c.property.toLowerCase() == newProperty.toLowerCase())) {
                         plugin.settings.coverProperties.push({ property: newProperty, format: "" });
                         await plugin.saveSettings()
-                        settingTab.display();
+                        legacySettingsDisplay(settingTab);
                     }
 
 
@@ -526,7 +526,7 @@ export const showCoverSettings = (settingTab: PPSettingTab) => {
 
 							await plugin.saveSettings();
 							updateAllCovers(plugin);
-							settingTab.display();
+							legacySettingsDisplay(settingTab);
 						}),
 				)
 				.addExtraButton((button) =>
@@ -550,7 +550,7 @@ export const showCoverSettings = (settingTab: PPSettingTab) => {
 
 							await plugin.saveSettings();
 							updateAllCovers(plugin);
-							settingTab.display();
+							legacySettingsDisplay(settingTab);
 						}),
 				)
 				.addExtraButton((button) =>
@@ -559,7 +559,7 @@ export const showCoverSettings = (settingTab: PPSettingTab) => {
 
 						await plugin.saveSettings();
 						updateAllCovers(plugin);
-						settingTab.display();
+						legacySettingsDisplay(settingTab);
 					}),
 				);
 		}

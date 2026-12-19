@@ -1,6 +1,6 @@
 import { Setting, Menu } from 'obsidian';
 import { i18n } from 'src/localization/localization';
-import { PPSettingTab, PillColorSettings } from 'src/settings/settings';
+import { PPSettingTab, PillColorSettings, legacySettingsDisplay } from 'src/settings/settings';
 import { setPillStyles } from 'src/updates/updatePills';
 import { propertyColorSaveCallback, setColorMenuItems } from 'src/menus/selectColorMenus';
 import { updateAllProperties } from 'src/updates/updateElements';
@@ -101,7 +101,7 @@ export const showColoredListSettings = (settingTab: PPSettingTab) => {
                         plugin.settings.propertyColorSettingRevealed = propName
                     }
                     await plugin.saveSettings()
-                    settingTab.display()
+                    legacySettingsDisplay(settingTab)
                 })
             }
         )
@@ -111,7 +111,7 @@ export const showColoredListSettings = (settingTab: PPSettingTab) => {
                 delete plugin.settings.propertyColors[propName]
                 await plugin.saveSettings()
                 updateAllProperties(plugin)
-                settingTab.display()
+                legacySettingsDisplay(settingTab)
             })
         )
 
@@ -139,7 +139,7 @@ export const showColoredListSettings = (settingTab: PPSettingTab) => {
                     if (newProperty && !plugin.settings.propertyColors[newProperty]) {
                         plugin.settings.propertyColors[newProperty] = {}
                         await plugin.saveSettings()
-                        settingTab.display()
+                        legacySettingsDisplay(settingTab)
                     }
                 }).open()
             })

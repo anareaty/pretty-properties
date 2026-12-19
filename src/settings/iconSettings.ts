@@ -3,7 +3,7 @@ import { i18n } from 'src/localization/localization';
 import {   
 	updateIconStyles
 } from 'src/updates/updateStyles';
-import { PPSettingTab } from 'src/settings/settings';
+import { PPSettingTab, legacySettingsDisplay } from 'src/settings/settings';
 import { updateAllIcons } from 'src/updates/updateIcons';
 
 
@@ -380,7 +380,7 @@ export const showIconSettings = (settingTab: PPSettingTab) => {
             .onChange(async (value) => {
                 plugin.settings.enableIcon = value
                 await plugin.saveSettings();
-                settingTab.display();
+                legacySettingsDisplay(settingTab);
                 updateAllIcons(plugin)
                 updateIconStyles(plugin);
             }));
@@ -396,7 +396,7 @@ export const showIconSettings = (settingTab: PPSettingTab) => {
             .onChange(async (value) => {
                 plugin.settings.iconInTitle = value
                 await plugin.saveSettings();
-                settingTab.display();
+                legacySettingsDisplay(settingTab);
                 updateAllIcons(plugin)
             }));
 
@@ -528,7 +528,7 @@ export const showIconSettings = (settingTab: PPSettingTab) => {
                 plugin.settings.iconColor = ""
                 await plugin.saveSettings();
                 updateIconStyles(plugin);
-                settingTab.display()
+                legacySettingsDisplay(settingTab)
             })
         )
 
@@ -548,7 +548,7 @@ export const showIconSettings = (settingTab: PPSettingTab) => {
                 plugin.settings.iconColorDark = ""
                 await plugin.saveSettings();
                 updateIconStyles(plugin);
-                settingTab.display()
+                legacySettingsDisplay(settingTab)
             })
         )
 

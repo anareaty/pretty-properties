@@ -111,7 +111,7 @@ export const updateWidgets = (type: string, rendered: PropertyWidgetComponentBas
 
 
       for (let segment of segments) {
-        if (segment instanceof HTMLElement) {
+        if (segment.instanceOf(HTMLElement)) {
           segment.onblur = () => {
             el.setAttribute("data-property-date-value", renderedTyped.dateInput.dateString)
             updateDateInput(dateDiv, plugin, renderedTyped)
@@ -151,7 +151,7 @@ export const updateWidgets = (type: string, rendered: PropertyWidgetComponentBas
       let segments = dateDiv.querySelectorAll(".date-input-segment")
 
       for (let segment of segments) {
-        if (segment instanceof HTMLElement) {
+        if (segment.instanceOf(HTMLElement)) {
           segment.onblur = () => {
             el.setAttribute("data-property-date-value", renderedTyped.dateInput.dateString)
             updateDateTimeInput(dateDiv, plugin, renderedTyped)            

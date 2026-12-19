@@ -4,6 +4,7 @@ import { i18n } from "src/localization/localization";
 import { updateHiddenProperties } from "src/updates/updateHiddenProperties";
 import { updateAllProperties } from "src/updates/updateElements";
 import { getPropertyType } from "src/utils/propertyUtils";
+import { settingTabUpdate } from "src/settings/settings";
 
 
 
@@ -30,9 +31,7 @@ export const handlePropertyMenu = (menu: Menu, propEl: HTMLElement, plugin: Pret
                     }
                     await plugin.saveSettings();
                     updateHiddenProperties(plugin);
-                    if (requireApiVersion("1.13.0")) {
-                        plugin.settingTab?.update()			
-                    }
+                    settingTabUpdate(plugin.settingTab)
                 }));
 
         } else {
@@ -49,9 +48,7 @@ export const handlePropertyMenu = (menu: Menu, propEl: HTMLElement, plugin: Pret
                         );
                     await plugin.saveSettings();
                     updateHiddenProperties(plugin);
-                    if (requireApiVersion("1.13.0")) {
-                        plugin.settingTab?.update()			
-                    }
+                    settingTabUpdate(plugin.settingTab)
                 }));
         }
 
@@ -69,9 +66,7 @@ export const handlePropertyMenu = (menu: Menu, propEl: HTMLElement, plugin: Pret
                     }
                     await plugin.saveSettings();
                     updateHiddenProperties(plugin);
-                    if (requireApiVersion("1.13.0")) {
-                        plugin.settingTab?.update()			
-                    }
+                    settingTabUpdate(plugin.settingTab)
                 }));
 
         } else {
@@ -88,9 +83,7 @@ export const handlePropertyMenu = (menu: Menu, propEl: HTMLElement, plugin: Pret
                         );
                     await plugin.saveSettings();
                     updateHiddenProperties(plugin);
-                    if (requireApiVersion("1.13.0")) {
-                        plugin.settingTab?.update()			
-                    }
+                    settingTabUpdate(plugin.settingTab)
                 }));
         }
 
@@ -126,9 +119,7 @@ export const handlePropertyMenu = (menu: Menu, propEl: HTMLElement, plugin: Pret
                         plugin.settings.markdownProperties = markdownProperties.filter(p => p.toLowerCase() != propName.toLowerCase())
                         await plugin.saveSettings();
                         updateAllProperties(plugin);
-                        if (requireApiVersion("1.13.0")) {
-                            plugin.settingTab?.update()			
-                        }
+                        settingTabUpdate(plugin.settingTab)
                     })  
                 );
             } else if (propertyType == "text" || (propertyFormatObj && propertyFormatObj.format)) {
@@ -141,9 +132,7 @@ export const handlePropertyMenu = (menu: Menu, propEl: HTMLElement, plugin: Pret
                         plugin.settings.markdownProperties.push(propName)
                         await plugin.saveSettings();
                         updateAllProperties(plugin);
-                        if (requireApiVersion("1.13.0")) {
-                            plugin.settingTab?.update()			
-                        }
+                        settingTabUpdate(plugin.settingTab)
                     })  
                 );
             }

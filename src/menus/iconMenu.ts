@@ -5,6 +5,7 @@ import { updateHiddenProperties } from "src/updates/updateHiddenProperties";
 import { deleteNestedProperty, removeProperty, setNestedProperty } from "src/utils/propertyUtils";
 import { IconSuggestModal } from "src/modals/iconSuggestModal";
 import { ColorPickerModal } from "src/modals/colorPickerModal";
+import { settingTabUpdate } from "src/settings/settings";
 
 export const handleIconMenu = (menu: Menu, plugin: PrettyPropertiesPlugin, icon: Element) => {
 
@@ -172,9 +173,7 @@ export const handleIconMenu = (menu: Menu, plugin: PrettyPropertiesPlugin, icon:
             
             await plugin.saveSettings();
             updateHiddenProperties(plugin);
-            if (requireApiVersion("1.13.0")) {
-                plugin.settingTab?.update()			
-            }
+            settingTabUpdate(plugin.settingTab)
         }))
 
     } 
@@ -207,9 +206,7 @@ export const handleIconMenu = (menu: Menu, plugin: PrettyPropertiesPlugin, icon:
 
             await plugin.saveSettings();
             updateHiddenProperties(plugin);
-            if (requireApiVersion("1.13.0")) {
-                plugin.settingTab?.update()			
-            }
+            settingTabUpdate(plugin.settingTab)
         }))
     }
 }

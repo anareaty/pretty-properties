@@ -1,6 +1,6 @@
 import { Setting, requireApiVersion } from 'obsidian';
 import { i18n } from 'src/localization/localization';
-import { PPSettingTab } from 'src/settings/settings';
+import { PPSettingTab, legacySettingsDisplay } from 'src/settings/settings';
 import { 
     updateAutoHideProps, 
     updateHiddenEmptyProperties, 
@@ -294,7 +294,7 @@ export const showHiddenSettingsTab = (settingTab: PPSettingTab) => {
             .onClick(async () => {
                 plugin.settings.showHiddenSettings = !plugin.settings.showHiddenSettings
                 await plugin.saveSettings()
-                settingTab.display()
+                legacySettingsDisplay(settingTab)
             })
         }
     );
@@ -323,7 +323,7 @@ export const showHiddenSettingsTab = (settingTab: PPSettingTab) => {
             .onClick(async () => {
                 plugin.settings.showHiddenEmptySettings = !plugin.settings.showHiddenEmptySettings
                 await plugin.saveSettings()
-                settingTab.display()
+                legacySettingsDisplay(settingTab)
             })
         }
     );

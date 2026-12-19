@@ -6,6 +6,7 @@ import { getCurrentCoverProperty, selectCoverPosition } from "src/utils/imageUti
 import { selectCoverShape } from "src/utils/imageUtils";
 import { removeProperty } from "src/utils/propertyUtils";
 import { ImageSuggestModal } from "src/modals/imageSuggestModal";
+import { settingTabUpdate } from "src/settings/settings";
 
 export const handleCoverMenu = (menu: Menu, plugin: PrettyPropertiesPlugin) => {
     
@@ -88,9 +89,7 @@ export const handleCoverMenu = (menu: Menu, plugin: PrettyPropertiesPlugin) => {
 
                     await plugin.saveSettings()
                     updateHiddenProperties(plugin)
-                    if (requireApiVersion("1.13.0")) {
-                        plugin.settingTab?.update()			
-                    }
+                    settingTabUpdate(plugin.settingTab)
                 }))
 
             } 
@@ -115,9 +114,7 @@ export const handleCoverMenu = (menu: Menu, plugin: PrettyPropertiesPlugin) => {
 
                     await plugin.saveSettings();
                     updateHiddenProperties(plugin);
-                    if (requireApiVersion("1.13.0")) {
-                        plugin.settingTab?.update()			
-                    }
+                    settingTabUpdate(plugin.settingTab)
                 }))
             }
         }

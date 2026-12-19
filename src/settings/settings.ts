@@ -1,4 +1,4 @@
-import { App, PluginSettingTab, HSL } from 'obsidian';
+import { App, PluginSettingTab, HSL, requireApiVersion } from 'obsidian';
 import { i18n } from '../localization/localization';
 import PrettyPropertiesPlugin from "../main";
 
@@ -482,4 +482,18 @@ export class PPSettingTab extends PluginSettingTab {
 
 
 
+}
+
+
+
+
+export const settingTabUpdate = (settingTab: PPSettingTab | undefined) => {
+	if (requireApiVersion("1.13.0")) {
+		settingTab?.update()			
+	}
+}
+
+
+export const legacySettingsDisplay = (settingTab: PPSettingTab) => {
+	settingTab.display()
 }

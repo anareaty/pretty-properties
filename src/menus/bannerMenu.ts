@@ -5,6 +5,7 @@ import { updateHiddenProperties } from "src/updates/updateHiddenProperties";
 import { selectBannerPosition } from "src/utils/imageUtils";
 import { deleteNestedProperty, removeProperty, setNestedProperty } from "src/utils/propertyUtils";
 import { BannerSuggestModal } from "src/modals/bannerSuggestModal";
+import { settingTabUpdate } from "src/settings/settings";
 
 
 
@@ -140,9 +141,7 @@ export const handleBannerMenu = (menu: Menu, plugin: PrettyPropertiesPlugin) => 
                     
                 await plugin.saveSettings();
                 updateHiddenProperties(plugin);
-                if (requireApiVersion("1.13.0")) {
-                    plugin.settingTab?.update()
-                }
+                settingTabUpdate(plugin.settingTab)
                 
         }))
     }
@@ -169,9 +168,7 @@ export const handleBannerMenu = (menu: Menu, plugin: PrettyPropertiesPlugin) => 
 
                 await plugin.saveSettings();
                 updateHiddenProperties(plugin);
-                if (requireApiVersion("1.13.0")) {
-                    plugin.settingTab?.update()
-                }
+                settingTabUpdate(plugin.settingTab)
                 
         }))
     }

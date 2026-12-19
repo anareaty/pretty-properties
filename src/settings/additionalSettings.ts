@@ -1,5 +1,5 @@
 import { i18n } from "src/localization/localization";
-import { PPSettingTab } from "./settings";
+import { PPSettingTab, legacySettingsDisplay } from "./settings";
 import { AddPropertyModal, AddTextModal } from "src/modals/settingItemModals";
 import { requireApiVersion, Setting } from "obsidian";
 import { updateAllProperties } from "src/updates/updateElements";
@@ -317,7 +317,7 @@ export const showAdditionalSettingsTab = (settingTab: PPSettingTab) => {
             .onClick(async () => {
                 plugin.settings.showProgressBars = !plugin.settings.showProgressBars
                 await plugin.saveSettings()
-                settingTab.display()
+                legacySettingsDisplay(settingTab)
             })
         }
     );
@@ -415,7 +415,7 @@ export const showAdditionalSettingsTab = (settingTab: PPSettingTab) => {
                     if (newProperty && !plugin.settings.progressProperties[newProperty]) {
                         plugin.settings.progressProperties[newProperty] = {"maxNumber": 100}
                         await plugin.saveSettings()
-                        settingTab.display()
+                        legacySettingsDisplay(settingTab)
                     }
                 }).open()
             })
@@ -442,7 +442,7 @@ export const showAdditionalSettingsTab = (settingTab: PPSettingTab) => {
             .onClick(async () => {
                 plugin.settings.showSelectionButtons = !plugin.settings.showSelectionButtons
                 await plugin.saveSettings()
-                settingTab.display()
+                legacySettingsDisplay(settingTab)
             })
         }
     );
@@ -488,7 +488,7 @@ export const showAdditionalSettingsTab = (settingTab: PPSettingTab) => {
                                 options: []
                             })
                             await plugin.saveSettings()
-                            settingTab.display()
+                            legacySettingsDisplay(settingTab)
                         }
                     }).open()
                 })
@@ -512,7 +512,7 @@ export const showAdditionalSettingsTab = (settingTab: PPSettingTab) => {
                         plugin.settings.propertySelectSettingRevealed = propName
                     }
                     await plugin.saveSettings()
-                    settingTab.display()
+                    legacySettingsDisplay(settingTab)
                 })
             }
         )
@@ -563,7 +563,7 @@ export const showAdditionalSettingsTab = (settingTab: PPSettingTab) => {
                                         rule.options.push(newOption)
                                         await plugin.saveSettings()
                                         updateAllProperties(plugin)
-                                        settingTab.display()
+                                        legacySettingsDisplay(settingTab)
                                     }
                                 }).open()
                             })
@@ -587,7 +587,7 @@ export const showAdditionalSettingsTab = (settingTab: PPSettingTab) => {
                                     plugin.settings.propertySelectPathRevealed = rule.path
                                 }
                                 await plugin.saveSettings()
-                                settingTab.display()
+                                legacySettingsDisplay(settingTab)
                             })
                         }
                     )
@@ -763,7 +763,7 @@ export const showAdditionalSettingsTab = (settingTab: PPSettingTab) => {
                     if (newProperty && !plugin.settings.propertySelectOptions[newProperty]) {
                         plugin.settings.propertySelectOptions[newProperty] = []
                         await plugin.saveSettings()
-                        settingTab.display()
+                        legacySettingsDisplay(settingTab)
                     }
                 }).open()
             })
