@@ -6,6 +6,7 @@ import {
 } from 'src/updates/updateStyles';
 import { PPSettingTab, legacySettingsDisplay } from 'src/settings/settings';
 import { updateAllBanners } from 'src/updates/updateBanners';
+import PrettyPropertiesPlugin from 'src/main';
 
 
 
@@ -18,6 +19,7 @@ export const getBannerSettingsDefinitions = (tab: PPSettingTab) => {
     let bannerPlaceholder = 'banner'
     let bannerPositionPlaceholder = 'banner_position'
     let visible = plugin.settings.enableBanner
+    let sharedIconBannerDefinitions = getSharedIconBannerDefinitions(visible, plugin)
 
     return [
         
@@ -172,47 +174,7 @@ export const getBannerSettingsDefinitions = (tab: PPSettingTab) => {
                     })
                 });
             }
-        }, {
-            name: i18n.t("GAP_AFTER_BANNER_WITH_ICON"),
-            description: i18n.t("CAN_BE_POSITIVE_OR_NEGATIVE"),
-            visible: visible,
-            render: (setting: Setting) => {
-                setting.addText(text => {
-                    text.inputEl.type = "number"
-                    text.setValue(plugin.settings.bannerIconGap.toString())
-                    .setPlaceholder('-20')
-                    .onChange(async (value) => {
-                        if (!value) value = "0"
-                        plugin.settings.bannerIconGap = Number(value);
-                        await plugin.saveSettings();
-                        updateIconStyles(plugin);
-                    })
-                });
-            }
-        }, {
-            name: i18n.t("GAP_AFTER_BANNER_WITH_ICON_MOBILE"),
-            description: i18n.t("CAN_BE_POSITIVE_OR_NEGATIVE"),
-            visible: visible,
-            render: (setting: Setting) => {
-                setting.addText(text => {
-                    text.inputEl.type = "number"
-                    text.setValue(plugin.settings.bannerIconGapMobile.toString())
-                    .setPlaceholder('-20')
-                    .onChange(async (value) => {
-                        if (!value) value = "0"
-                        plugin.settings.bannerIconGapMobile = Number(value);
-                        await plugin.saveSettings();
-                        updateIconStyles(plugin);
-                    })
-                });
-            }
-        }
-
-
-
-
-
-  
+        }, sharedIconBannerDefinitions[0], sharedIconBannerDefinitions[1]
     ]
 }
 
@@ -367,8 +329,18 @@ export const showBannerSettings = (settingTab: PPSettingTab) => {
             })
         });
 
+        createSharedIconBannerSettings(containerEl, plugin)
+    }
+}
 
-        new Setting(containerEl)
+
+
+
+
+
+
+export const createSharedIconBannerSettings = (containerEl: HTMLElement, plugin: PrettyPropertiesPlugin) => {
+    new Setting(containerEl)
         .setName(i18n.t("GAP_AFTER_BANNER_WITH_ICON"))
         .setDesc(i18n.t("CAN_BE_POSITIVE_OR_NEGATIVE"))
         .addText(text => {
@@ -397,14 +369,47 @@ export const showBannerSettings = (settingTab: PPSettingTab) => {
                 updateIconStyles(plugin);
             })
         });
-    }
 }
 
 
 
-
-
-
-
-
+export const getSharedIconBannerDefinitions = (visible: boolean, plugin: PrettyPropertiesPlugin) => {
+    return [
+        {
+            name: i18n.t("GAP_AFTER_BANNER_WITH_ICON"),
+            description: i18n.t("CAN_BE_POSITIVE_OR_NEGATIVE"),
+            visible: visible,
+            render: (setting: Setting) => {
+                setting.addText(text => {
+                    text.inputEl.type = "number"
+                    text.setValue(plugin.settings.bannerIconGap.toString())
+                    .setPlaceholder('-20')
+                    .onChange(async (value) => {
+                        if (!value) value = "0"
+                        plugin.settings.bannerIconGap = Number(value);
+                        await plugin.saveSettings();
+                        updateIconStyles(plugin);
+                    })
+                });
+            }
+        }, {
+            name: i18n.t("GAP_AFTER_BANNER_WITH_ICON_MOBILE"),
+            description: i18n.t("CAN_BE_POSITIVE_OR_NEGATIVE"),
+            visible: visible,
+            render: (setting: Setting) => {
+                setting.addText(text => {
+                    text.inputEl.type = "number"
+                    text.setValue(plugin.settings.bannerIconGapMobile.toString())
+                    .setPlaceholder('-20')
+                    .onChange(async (value) => {
+                        if (!value) value = "0"
+                        plugin.settings.bannerIconGapMobile = Number(value);
+                        await plugin.saveSettings();
+                        updateIconStyles(plugin);
+                    })
+                });
+            }
+        }
+    ]
+}
 

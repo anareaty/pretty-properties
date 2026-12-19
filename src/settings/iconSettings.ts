@@ -5,6 +5,7 @@ import {
 } from 'src/updates/updateStyles';
 import { PPSettingTab, legacySettingsDisplay } from 'src/settings/settings';
 import { updateAllIcons } from 'src/updates/updateIcons';
+import { createSharedIconBannerSettings, getSharedIconBannerDefinitions } from './bannerSettings';
 
 
 
@@ -16,6 +17,7 @@ export const getIconSettingsDefinitions = (tab: PPSettingTab) => {
     let plugin = tab.plugin
     let iconPlaceholder = 'icon'
     let visible = plugin.settings.enableIcon
+    let sharedIconBannerDefinitions = getSharedIconBannerDefinitions(visible, plugin)
     return [
         {
             name: i18n.t("ENABLE_ICONS"),
@@ -355,7 +357,7 @@ export const getIconSettingsDefinitions = (tab: PPSettingTab) => {
         });
 
             }
-        }
+        }, sharedIconBannerDefinitions[0], sharedIconBannerDefinitions[1]
     ]
 
 
@@ -636,6 +638,8 @@ export const showIconSettings = (settingTab: PPSettingTab) => {
                 updateIconStyles(plugin);
             })
         });
+
+        createSharedIconBannerSettings(containerEl, plugin)
     }
 }
 
