@@ -82,6 +82,23 @@ export const registerNNEvents = (plugin: PrettyPropertiesPlugin) => {
 
 
 
+const themeColors = [
+    "red",
+    "orange",
+    "yellow",
+    "green",
+    "cyan",
+    "blue",
+    "purple",
+    "pink"
+]
+
+const bgThemeColors = themeColors.map(color => "rgba(var(--color-" + color + "-rgb), 0.15)")
+const textThemeColors = themeColors.map(color => "rgba(var(--color-" + color + "-rgb), 1)")
+
+
+
+
 
 const setPPcolorsFromNN = async (
     data: { nodeId: string, metadata: PropertyMetadata | null } | { tag: string, metadata: TagMetadata | null }, 
@@ -142,6 +159,10 @@ const setPPcolorsFromNN = async (
                 }
             } else if (!color) {
                 pillColorSettings.textColor = "default"
+            } else if (textThemeColors.find(c => c == color)) {
+                pillColorSettings.textColor = themeColors[textThemeColors.indexOf(color)]
+            } else if (color == "var(--text-accent)") {
+                pillColorSettings.textColor = "accent"
             }
 
             let backgroundColor = metadata.backgroundColor
@@ -153,7 +174,17 @@ const setPPcolorsFromNN = async (
                 }
             } else if (!backgroundColor) {
                 pillColorSettings.pillColor = "default"
-            }   
+            } else if (bgThemeColors.find(c => c == backgroundColor)) {
+                pillColorSettings.pillColor = themeColors[bgThemeColors.indexOf(backgroundColor)]
+            } else if (backgroundColor == "hsla(var(--interactive-accent-hsl), 0.15)") {
+                pillColorSettings.pillColor = "accent"
+            }
+
+
+            if (pillColorSettings.pillColor == pillColorSettings.textColor) {
+                pillColorSettings.textColor = "default"
+            }
+
         }
 
         await propertyColorSaveCallback(propName, propVal, pillColorSettings, plugin, true)
@@ -163,16 +194,6 @@ const setPPcolorsFromNN = async (
 
 
 
-const themeColors = [
-    "red",
-    "orange",
-    "yellow",
-    "green",
-    "cyan",
-    "blue",
-    "purple",
-    "pink"
-  ]
 
 
 
