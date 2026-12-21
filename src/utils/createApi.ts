@@ -1,6 +1,7 @@
 import PrettyPropertiesPlugin from "src/main"
 import { getTextLightness } from "../updates/updatePills";
 import { generateRandomGradient } from "src/modals/gradientModal";
+import { HSL } from "obsidian";
 
 declare global {
     interface Window { PrettyPropertiesApi: API; }
@@ -36,7 +37,7 @@ export class API {
 
     
 
-    getPropertyBackgroundColorValue(propName: string, propValue: string) {
+    getPropertyBackgroundColorValue(propName: string, propValue: string) : string {
         let colorSetting = this.getPropertyBackgroundColorSetting(propName, propValue)
         if (typeof colorSetting == "string" && colors.find(c => c == colorSetting)) {
             return "rgba(var(--color-" + colorSetting + "-rgb), 0.2)"
@@ -50,7 +51,7 @@ export class API {
         return ""
     }
 
-    getPropertyTextColorValue (propName: string, propValue: string) {
+    getPropertyTextColorValue (propName: string, propValue: string) : string {
         let colorSetting = this.getPropertyTextColorSetting(propName, propValue)
         if (typeof colorSetting == "string" && colors.find(c => c == colorSetting)) {
             return "rgba(var(--color-" + colorSetting + "-rgb), 1)"
@@ -71,11 +72,11 @@ export class API {
         return ""
     }
 
-    getPropertyBackgroundColorSetting (propName: string, propValue: string) {
+    getPropertyBackgroundColorSetting (propName: string, propValue: string): string | HSL {
         return this.plugin.settings.propertyColors?.[propName]?.[propValue]?.pillColor || "default"
     }
 
-    getPropertyTextColorSetting (propName: string, propValue: string) {
+    getPropertyTextColorSetting (propName: string, propValue: string): string | HSL {
         return this.plugin.settings.propertyColors?.[propName]?.[propValue]?.textColor || "default"
     }
 

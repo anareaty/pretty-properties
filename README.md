@@ -27,6 +27,7 @@ The main features:
 - [Property quick search](#property-quick-search)
 - [Extra features](#extra-features)
 - [Contribution](#contribution)
+- [API](#api)
 
 # Cover image
 
@@ -318,6 +319,57 @@ There are couple of the extra features added mostly to reuse the existing code. 
 1. Commands in command pallette to insert a local image or an emoji into a note. Let you chose an image or emoji from the visual selection menu, the same as used when you select a cover or an icon.
 
 2. When you right-click on an inline tag in a note in the editor menu added the option to quickly delete the tag.
+
+
+# API
+
+Pretty Properties exposes an API that allows you to use some of it's functional in you own plugins, scripts and templates. API is availiable via `PrettyPropertiesApi` class object. Currently it allows you to generate random gradients from templates and to apply Pretty Properties colors to your own elements.
+
+## Gradients
+
+To create gradients you can use a method `generateRandomGradientString()`. It creates a css gradient string that can be used by Templater or other plugins. It can be called whithout parameters or can take parameters `"linear"`, `"radial"` or `"mesh"` if you want a gradient of the specific type.
+
+For example here is a Templater template to create a note with random linear gradient banner:
+
+```js
+<%"---"%>
+banner: <%`"${PrettyPropertiesApi.generateRandomGradientString("linear")}"`%>
+<%"---"%>
+```
+
+## Colors
+
+If you are making a plugin that creates a custom view and renders properties, you can easily apply Pretty Properties colors to your own property element with a single line of code:
+
+```js
+PrettyPropertiesApi.setPPColorStyles(el, propName, propValue)   
+```
+
+There are a few methods availiable so you can have more control over how styles are applied:
+
+```ts
+// Set background and text colors to the property element (recommended).
+setPPColorStyles(el: HTMLElement, propName: string, propValue: string): void 
+
+// Set only background color.
+setPPBackgroundColor(el: HTMLElement, propName: string, propValue: string): void 
+
+// Set only text color.
+setPPTextColor(el: HTMLElement, propName: string, propValue: string): void 
+
+// Get CSS string for background color.
+getPropertyBackgroundColorValue(propName: string, propValue: string) : string
+
+// Get CSS string for text color. 
+getPropertyTextColorValue (propName: string, propValue: string) : string
+
+// Get property background color setting value. Useful if you want to do some calculations before applying color.
+getPropertyBackgroundColorSetting (propName: string, propValue: string): string | HSL
+
+// Get property text color setting value.
+getPropertyTextColorSetting (propName: string, propValue: string): string | HSL
+```
+
 
 
 # Contribution
