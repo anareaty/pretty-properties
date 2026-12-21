@@ -1211,10 +1211,20 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
 
 /* Formattings */
 
-.has-property-formatting:not(:focus-within) .metadata-input-longtext,
+.pp-formatted-value-overlay + .metadata-property-value:not(:focus-within) {
+    position: absolute;
+    inset: 0 0 0 var(--metadata-label-width);
+    z-index: 0;
+}
+
 .has-property-formatting:not(:focus-within) .metadata-input-number,
 .has-property-formatting:not(:focus-within) .metadata-link {
   font-size: 0;
+}
+
+.has-property-formatting:not(:focus-within) .metadata-input-longtext {
+    opacity: 0;
+    height: 100%;
 }
 
 .has-property-formatting:focus-within .pp-formatted-value-overlay  {
@@ -1247,9 +1257,7 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
   min-width: 100px;
 }
 
-.has-property-formatting:not(:focus-within) .metadata-input-longtext {
-  font-size: 0;
-}
+
 
 .has-property-formatting:focus-within .pp-formatted-value-overlay {
   display: none
