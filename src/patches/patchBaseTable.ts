@@ -1,14 +1,14 @@
 import PrettyPropertiesPlugin from "src/main";
 import { around, dedupe } from "monkey-around";
 import { processTagsInPreviewElement } from "src/extensions/tagPostProcessor";
-import { BasesView, BasesViewRegistration } from "obsidian";
+import { BasesView, BasesViewRegistration, TFile } from "obsidian";
 import { AliasesPropertyWidgetComponent, BasesPluginInstance, DatePropertyWidgetComponentBase, MultitextPropertyWidgetComponent, PropertyWidgetComponentBase, TagsPropertyWidgetComponent, TextPropertyWidgetComponent } from "@obsidian-typings/obsidian-public-latest";
 import { updateWidgets } from "./patchWidgets";
 
 
 
 interface Bases extends BasesPluginInstance {
-    registrations: {table: BasesViewRegistration}
+    registrations: { table: BasesViewRegistration }
 }
 
 type TableCell = {
@@ -16,8 +16,8 @@ type TableCell = {
     el: HTMLElement,
     renderer: {
         propertyEditor: PropertyWidgetComponentBase,
-        inferredType: {type: string},
-        entry: {file: {path: string}},
+        inferredType: { type: string },
+        entry: { file: { path: string } },
         el: HTMLElement,
         val: string
     }
@@ -26,7 +26,10 @@ type TableCell = {
 export interface TableBasesView extends BasesView {
     updateVirtualDisplay: () => void
     rows: {
-        cells: TableCell[]
+        cells: TableCell[],
+        entry: {
+            file: TFile
+        }
     }[],
     pp_patched: boolean
 }
@@ -34,33 +37,34 @@ export interface TableBasesView extends BasesView {
 
 
 export const patchBaseTable = (plugin: PrettyPropertiesPlugin) => {
-	let bases = plugin.app.internalPlugins.getEnabledPluginById("bases") as Bases
+    let bases = plugin.app.internalPlugins.getEnabledPluginById("bases") as Bases
 
-    if (bases) { 
+    if (bases) {
         plugin.patches.uninstallPPBaseTablePatch = around(bases.registrations.table, {
             factory(oldFactory) {
-              return dedupe("pp-patch-base-table-around-key", oldFactory, (...args) => {
-                let view = oldFactory && oldFactory.apply(this, args) as TableBasesView
+                return dedupe("pp-patch-base-table-around-key", oldFactory, (...args) => {
+                    let view = oldFactory && oldFactory.apply(this, args) as TableBasesView
 
-                if (!view.pp_patched) {
-                    view.pp_patched = true
-                    let old_view_updateVirtualDisplay = view.updateVirtualDisplay
-                
-                    view.updateVirtualDisplay = (...args2) => {
-                        let update = old_view_updateVirtualDisplay.call(view)
-                        if (plugin.settings.enableColoredProperties) {
+                    if (!view.pp_patched) {
+                        view.pp_patched = true
+                        let old_view_updateVirtualDisplay = view.updateVirtualDisplay
+
+                        view.updateVirtualDisplay = (...args2) => {
+                            let update = old_view_updateVirtualDisplay.call(view)
                             for (let row of view.rows) {
                                 for (let cell of row.cells) {
-                                    processBaseTableCellTags(cell, plugin)
+                                    cell.el.setAttribute("data-source-path", row.entry.file.path)
+                                    if (plugin.settings.enableColoredProperties) {
+                                        processBaseTableCellTags(cell, plugin)
+                                    }
                                 }
                             }
+                            return update
                         }
-                        return update
                     }
-                }
 
-                return view
-              })
+                    return view
+                })
             }
         })
     }
@@ -87,12 +91,10 @@ export const updateBaseTableProperties = (view: TableBasesView, plugin: PrettyPr
             if (propertyEditor) {
                 let type = cell.renderer.inferredType.type
                 let value: string | string[] | number | boolean | null | undefined
-                
                 let ctx = {
                     key: cell.prop.replace("note.", ""),
                     sourcePath: cell.renderer.entry.file.path
                 }
-                
                 if (propertyEditor.type == "multitext" || propertyEditor.type == "tags" || propertyEditor.type == "aliases") {
                     let rendered = propertyEditor as MultitextPropertyWidgetComponent | AliasesPropertyWidgetComponent | TagsPropertyWidgetComponent
                     value = rendered.multiselect?.values
@@ -101,7 +103,7 @@ export const updateBaseTableProperties = (view: TableBasesView, plugin: PrettyPr
                     value = rendered.value
                 } else if (propertyEditor.type == "number" || propertyEditor.type == "checkbox") {
                     value = cell.renderer.val
-                } 
+                }
 
                 updateWidgets(type, propertyEditor, [cell.renderer.el, value, ctx], plugin)
 
