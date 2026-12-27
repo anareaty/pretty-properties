@@ -39,6 +39,10 @@ export const patchEmbed = (plugin: PrettyPropertiesPlugin) => {
                             renderer.pp_patched = true
                             renderer.onRender = (...args2) => {
                                 let result = old_renderer_onRender.call(renderer, ...args2)
+                                if (!plugin._loaded) {
+                                    let ppPlugin = plugin.app.plugins.getPlugin("pretty-properties") as PrettyPropertiesPlugin | null
+                                    if (ppPlugin) plugin = ppPlugin
+                                }
                                 if (plugin._loaded) {
                                     updateCoverForView(view, plugin)
                                 }

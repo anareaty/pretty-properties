@@ -46,6 +46,10 @@ export const patchBaseCards = (plugin: PrettyPropertiesPlugin) => {
 
                 view.updateVirtualDisplay = (...args2) => {
                     let update = old_view_updateVirtualDisplay.call(view)
+                    if (!plugin._loaded) {
+                        let ppPlugin = plugin.app.plugins.getPlugin("pretty-properties") as PrettyPropertiesPlugin | null
+                        if (ppPlugin) plugin = ppPlugin
+                    }
                     if (plugin._loaded) {
                         processBaseCardProperties(view, plugin)
                     }
@@ -71,6 +75,10 @@ export const processBaseCardProperties = (view: CardsBasesView, plugin: PrettyPr
                 let old_property_render = property.render
                 property.render = (...args2) => {
                     let rendered = old_property_render.call(property, ...args2)
+                    if (!plugin._loaded) {
+                        let ppPlugin = plugin.app.plugins.getPlugin("pretty-properties") as PrettyPropertiesPlugin | null
+                        if (ppPlugin) plugin = ppPlugin
+                    }
                     if (plugin._loaded) {
                         processBaseCardProperty(property, plugin)
                     }
