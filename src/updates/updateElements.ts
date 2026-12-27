@@ -46,6 +46,7 @@ const updateMetadataEditorForView = (view: View | WidgetEditorView, plugin:Prett
 const updateAllPropertiesForFileView = (view: MarkdownView | WidgetEditorView, plugin:PrettyPropertiesPlugin) => {
     updateMetadataEditorForView(view, plugin)
     processTagsInPreviewElement(view.containerEl, plugin)
+    updateEmbeddedBaseViews(view, plugin)
 
     if (view.editor) {
         const editorView = view.editor.cm
@@ -59,13 +60,64 @@ const updateAllPropertiesForFileView = (view: MarkdownView | WidgetEditorView, p
 
 
 
+const updatePropertiesInBaseView = (baseView: BasesView, plugin: PrettyPropertiesPlugin) => {
+    if (requireApiVersion("1.10.0")) {
+        let baseViewType = baseView.type
+
+        if (baseViewType == "table") {
+            let tableBaseView = baseView as unknown as TableBasesView
+            updateBaseTableProperties(tableBaseView, plugin)
+        }
+
+        else if (baseViewType == "cards") {
+            let cardsBaseView = baseView as unknown as CardsBasesView
+            processBaseCardProperties(cardsBaseView, plugin)
+        }
+
+        else if (baseViewType == "kanban") {
+            let kanbanBaseView = baseView as unknown as KanbanBasesView
+            processBaseKanbanProperties(kanbanBaseView, plugin)
+        }
+
+        else if (baseViewType == "list") {
+            let listBaseView = baseView as unknown as ListBasesView
+            processBaseListProperties(listBaseView, plugin)
+        }
+    }
+}
 
 
 
 
 
 
+const updateEmbeddedBaseViews = (view: MarkdownView | WidgetEditorView, plugin:PrettyPropertiesPlugin) => {
+    let modes = [view.previewMode, view.editMode]
+    for (let mode of modes) {
+        if (!mode) continue
+        if ("_children" in mode) {
+            let viewChildren = mode._children as unknown[]
+            for (let child of viewChildren) {
+                if (child && typeof child == "object" && "containerEl" in child && child.containerEl instanceof HTMLElement) {
+                    if (child.containerEl.classList.contains("bases-embed")) {
 
+                        if ("_children" in child) {
+                            let viewGrandChildren = child._children as unknown[]
+                            let viewGrandChild = viewGrandChildren[0]
+
+                            if (viewGrandChild && typeof viewGrandChild == "object" && "view" in viewGrandChild) {
+                                let baseView = viewGrandChild.view as unknown
+                                if (baseView instanceof BasesView) {
+                                    updatePropertiesInBaseView(baseView, plugin)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
 
 
 
@@ -111,29 +163,7 @@ export const updateAllProperties = (plugin:PrettyPropertiesPlugin) => {
         let baseView = view.controller?.view
 
         if (baseView instanceof BasesView) {
-            if (requireApiVersion("1.10.0")) {
-                let baseViewType = baseView.type
-
-                if (baseViewType == "table") {
-                    let tableBaseView = baseView as unknown as TableBasesView
-                    updateBaseTableProperties(tableBaseView, plugin)
-                }
-    
-                else if (baseViewType == "cards") {
-                    let cardsBaseView = baseView as unknown as CardsBasesView
-                    processBaseCardProperties(cardsBaseView, plugin)
-                }
-    
-                else if (baseViewType == "kanban") {
-                    let kanbanBaseView = baseView as unknown as KanbanBasesView
-                    processBaseKanbanProperties(kanbanBaseView, plugin)
-                }
-    
-                else if (baseViewType == "list") {
-                    let listBaseView = baseView as unknown as ListBasesView
-                    processBaseListProperties(listBaseView, plugin)
-                }
-            }
+            updatePropertiesInBaseView(baseView, plugin)
         }
     }
 }
