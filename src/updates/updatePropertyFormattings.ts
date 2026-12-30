@@ -132,11 +132,17 @@ export const setOverlayContent = (rawContent: string, propertyTextFormat: string
 		void MarkdownRenderer.render(plugin.app, rawContent, overlayEl, sourcePath, renderComponent)
 
         // We need to check if element has Meta Bind input in it
-        let mbInput = overlayEl.querySelector(".mb-input")
+        let codeBlock = overlayEl.querySelector("code")
 
-        if (mbInput) {
+        if (codeBlock instanceof HTMLElement) {
             // If there is Meta Bind input, store component to unload it later
             plugin.activeRenderComponents.push(renderComponent)
+            codeBlock.onclick = (e) => {
+                e.stopPropagation()
+            }
+            codeBlock.onpointerdown = (e) => {
+                e.stopPropagation()
+            }
             
         } else {
             // If the is no Meta Bind input, unload immediately for better performance

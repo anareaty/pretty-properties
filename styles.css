@@ -891,15 +891,7 @@ button.pp-settings-tab:not(.pp-settings-tab-selected):hover {
   width: fit-content;
 }
 
-.metadata-property-value.has-custom-date:not(:focus-within) input.metadata-input-text.mod-date:not(.is-empty)::-webkit-datetime-edit,
-.metadata-property-value.has-custom-date:not(:focus-within) input.metadata-input-text.mod-datetime:not(.is-empty)::-webkit-datetime-edit
-{
-  display: none;
-}
 
-.has-custom-date:focus-within .custom-date {
-  display: none;
-}
 
 .bases-cards-line.has-custom-date input.metadata-input-text.mod-date,
 .bases-cards-line.has-custom-date input.metadata-input-text.mod-datetime,
@@ -915,7 +907,6 @@ button.pp-settings-tab:not(.pp-settings-tab-selected):hover {
 .bases-list-property .custom-date {
   font-size: 1em;
 }
-  
 
 .is-mobile .metadata-property-value.has-custom-date  input.metadata-input-text.mod-date,
 .is-mobile .metadata-property-value.has-custom-date  input.metadata-input-text.mod-datetime {
@@ -932,7 +923,7 @@ body {
 .custom-date {
   font-size: var(--metadata-input-font-size);
   padding: 0px 4px;
-  margin-left: -2px;
+  margin-left: 8px;
   color: var(--text-normal);
 }
 
@@ -1194,7 +1185,11 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
 .hide-metadata-add-button .markdown-source-view .metadata-content:not(:focus-within) .metadata-add-button,
 .hide-metadata-add-button .markdown-preview-view .metadata-content:not(:focus-within) .metadata-add-button,
 
-.metadata-property-value.has-custom-date:not(:focus-within) .date-input
+.metadata-property.has-custom-date:not(:focus-within) .date-input,
+.date-input:has(+ .custom-date:focus-within),
+.metadata-property.has-custom-date:not(:focus-within) input.metadata-input-text:not(.is-empty),
+input.metadata-input-text:not(.is-empty):has(+ .custom-date:focus-within),
+.has-custom-date:focus-within .custom-date:not(:focus-within)
 {
   position: absolute;
   width: 1px;
@@ -1218,16 +1213,19 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
 }
 
 .has-property-formatting:not(:focus-within) .metadata-input-number,
-.has-property-formatting:not(:focus-within) .metadata-link {
+.has-property-formatting:not(:focus-within) .metadata-link,
+.pp-formatted-value-overlay:focus-within + * .metadata-input-number,
+.pp-formatted-value-overlay:focus-within + * .metadata-link {
   font-size: 0;
 }
 
-.has-property-formatting:not(:focus-within) .metadata-input-longtext {
+.has-property-formatting:not(:focus-within) .metadata-input-longtext,
+.pp-formatted-value-overlay:focus-within + * .metadata-input-longtext {
     opacity: 0;
     height: 100%;
 }
 
-.has-property-formatting:focus-within .pp-formatted-value-overlay  {
+.has-property-formatting:focus-within .pp-formatted-value-overlay:not(:focus-within)  {
   display: none;
 }
 
@@ -1236,10 +1234,18 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
 }
 
 
-.pp-formatted-value-overlay > * {
+.pp-formatted-value-overlay > *,
+.custom-date > * {
   margin-top: 0;
 	margin-bottom: 0;
   display: inline-block;
+}
+
+
+.pp-formatted-value-overlay > ul,
+.custom-date > ul {
+  padding-inline-start: calc(var(--checkbox-size) * 1.5);
+  --checkbox-margin-inline-start: 0;
 }
 
 .pp-formatted-value-overlay .metadata-progress-wrapper{
@@ -1258,10 +1264,13 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
 }
 
 
-
-.has-property-formatting:focus-within .pp-formatted-value-overlay {
-  display: none
+.pp-formatted-value-overlay code,
+.custom-date code {
+  z-index: 1;
+  position: relative;
 }
+
+
 
 
 

@@ -1,4 +1,4 @@
-import { moment } from "obsidian";
+import { moment, Platform } from "obsidian";
 import PrettyPropertiesPlugin from "src/main";
 import { computeFormattedValue, getPropertyFormatObj, setOverlayContent } from "./updatePropertyFormattings";
 import { DateInputPropertyWidgetComponent } from "src/patches/patchWidgets";
@@ -7,6 +7,15 @@ import { DateInputPropertyWidgetComponent } from "src/patches/patchWidgets";
 
 export const updateDateInput = (input: HTMLInputElement | HTMLDivElement, plugin: PrettyPropertiesPlugin, rendered?: DateInputPropertyWidgetComponent) => {
 	let parent = input.parentElement
+
+	if (parent?.classList.contains("date-input")) {
+		parent = parent.parentElement
+	}
+
+	if (input instanceof HTMLInputElement) {
+		parent?.setAttribute("data-property-date-value", input.value)
+	}
+
 	let grandParent = parent?.parentElement
 	let value = parent?.getAttribute("data-property-date-value") || ""
 
@@ -14,9 +23,6 @@ export const updateDateInput = (input: HTMLInputElement | HTMLDivElement, plugin
 
 
 	let sourcePath = grandParent.getAttribute("data-source-path") || ""
-
-
-
 
 	let propKey = grandParent.getAttribute("data-property-key")
 	let propName
@@ -91,34 +97,54 @@ export const updateDateInput = (input: HTMLInputElement | HTMLDivElement, plugin
 
 
 				parent.classList.add("has-custom-date")
+				grandParent.classList.add("has-custom-date")
 				
 			} else if (!existingCustomDateElement && customDate != "Invalid date") {
 				let customDateEl = createSpan()
 				customDateEl.classList.add("custom-date")
+				setOverlayContent(customDate, propertyFormatObj.textFormat, customDateEl, grandParent, plugin)
 
-				customDateEl.onclick = (e) => {
+				customDateEl.onpointerdown = (e) => {
+
+					// Currently don't work correctly on mobile, need investigate
+					if (Platform.isMobile) return
+
 					if (input.classList.contains("date-input")) {
 						// New version
 						rendered?.dateInput?.handleMouseDown(e)
 
-					} else {
-						input.focus()
+					} else if (input instanceof HTMLInputElement) {
+
+						// Input context can be lost after reloading, so we need to find it again
+						if (!input.isConnected) {
+							input = parent.querySelector("input") || input
+						}
+
+						if (input instanceof HTMLInputElement) {
+							input.focus()
+							input.showPicker()
+						}
 					}
 				}
 
 
-				setOverlayContent(customDate, propertyFormatObj.textFormat, customDateEl, grandParent, plugin)
-
-				input.after(customDateEl)
+				if (input.classList.contains("date-input-native")) {
+					input.parentElement?.before(customDateEl)
+				} else {
+					input.after(customDateEl)
+				}
 				parent.classList.add("has-custom-date")
+				grandParent.classList.add("has-custom-date")
 	
 			} else if (existingCustomDateElement && customDate == "Invalid date") {
 				existingCustomDateElement.textContent = ""
 				parent.classList.remove("has-custom-date")
+				grandParent.classList.remove("has-custom-date")
 			}
 
 		} else {
 			parent.classList.remove("has-custom-date")
+			grandParent.classList.remove("has-custom-date")
 		}
 
 		
@@ -145,6 +171,15 @@ export const updateDateInput = (input: HTMLInputElement | HTMLDivElement, plugin
 
 export const updateDateTimeInput = (input: HTMLInputElement | HTMLDivElement, plugin: PrettyPropertiesPlugin, rendered?: DateInputPropertyWidgetComponent) => {
 	let parent = input.parentElement
+
+	if (parent?.classList.contains("date-input")) {
+		parent = parent.parentElement
+	}
+
+	if (input instanceof HTMLInputElement) {
+		parent?.setAttribute("data-property-date-value", input.value)
+	}
+
 	let grandParent = parent?.parentElement
 	let value = parent?.getAttribute("data-property-date-value") || ""
 
@@ -163,10 +198,6 @@ export const updateDateTimeInput = (input: HTMLInputElement | HTMLDivElement, pl
 		propName = propName?.replace("note.", "")
 	}
 
-	if (!propName) {
-		propName = grandParent.getAttribute("data-property") || ""
-		propName = propName?.replace("note.", "")
-	}
 
 	if (!propName) return
 
@@ -213,37 +244,54 @@ export const updateDateTimeInput = (input: HTMLInputElement | HTMLDivElement, pl
 				setOverlayContent(customDate, propertyFormatObj.textFormat, existingCustomDateElement, grandParent, plugin)
 
 				parent.classList.add("has-custom-date")
+				grandParent.classList.add("has-custom-date")
 				
 			} else if (!existingCustomDateElement && customDate != "Invalid date") {
 				let customDateEl = createSpan()
 				customDateEl.classList.add("custom-date")
-				customDateEl.onclick = (e) => {
+				setOverlayContent(customDate, propertyFormatObj.textFormat, customDateEl, grandParent, plugin)
+
+				customDateEl.onpointerdown = (e) => {
+
+					// Currently don't work correctly on mobile, need investigate
+					if (Platform.isMobile) return
+					
 					if (input.classList.contains("date-input")) {
 						// New version
-						let firstSegment = input.querySelector(".date-input-segment:first-child")
-						if (firstSegment instanceof HTMLElement) {
-							rendered?.dateInput?.setSelectedIndex(0)
-							rendered?.dateInput?.handleMouseDown(e)
+						rendered?.dateInput?.handleMouseDown(e)
+					} else if (input instanceof HTMLInputElement) {
+
+						// Input context can be lost after reloading, so we need to find it again
+						if (!input.isConnected) {
+							input = parent.querySelector("input") || input
 						}
-					} else {
-						input.focus()
+
+						if (input instanceof HTMLInputElement) {
+							input.focus()
+							input.showPicker()
+						}
 					}
 				}
 
 
 
 
-				setOverlayContent(customDate, propertyFormatObj.textFormat, customDateEl, grandParent, plugin)
-
-				input.after(customDateEl)
+				if (input.classList.contains("date-input-native")) {
+					input.parentElement?.before(customDateEl)
+				} else {
+					input.after(customDateEl)
+				}
 				parent.classList.add("has-custom-date")
+				grandParent.classList.add("has-custom-date")
 	
 			} else if (existingCustomDateElement && customDate == "Invalid date") {
 				existingCustomDateElement.textContent = ""
 				parent.classList.remove("has-custom-date")
+				grandParent.classList.remove("has-custom-date")
 			}
 		}  else {
 			parent.classList.remove("has-custom-date")
+			grandParent.classList.remove("has-custom-date")
 		}
 
 		if (value) {
