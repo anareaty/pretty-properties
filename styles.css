@@ -1181,11 +1181,9 @@ body:not(.show-hidden-properties) .hover-popover .metadata-property.is-empty.pp-
 /* Manage hiding metadata when it has the cover image */
 .hide-metadata-if-props-empty-editing:not(.show-hidden-properties) .markdown-source-view .metadata-container.pp-mc-hidden.has-cover :is(.metadata-properties-heading, .metadata-content):not(:focus, :focus-within),
 .hide-metadata-if-props-empty-reading:not(.show-hidden-properties) .markdown-preview-view .metadata-container.pp-mc-hidden.has-cover :is(.metadata-properties-heading, .metadata-content):not(:focus, :focus-within),
-
 .hide-metadata-add-button .markdown-source-view .metadata-content:not(:focus-within) .metadata-add-button,
 .hide-metadata-add-button .markdown-preview-view .metadata-content:not(:focus-within) .metadata-add-button,
 
-.metadata-property.has-custom-date:not(:focus-within) .date-input,
 .date-input:has(+ .custom-date:focus-within),
 .metadata-property.has-custom-date:not(:focus-within) input.metadata-input-text:not(.is-empty),
 input.metadata-input-text:not(.is-empty):has(+ .custom-date:focus-within),
@@ -1201,6 +1199,13 @@ input.metadata-input-text:not(.is-empty):has(+ .custom-date:focus-within),
   border: 0;
 }
 
+.metadata-property-value.has-custom-date:not(:focus-within) .date-input {
+  position: absolute;
+  opacity: 0;
+  z-index: 0;
+  left: 0;
+  right: 0;
+}
 
 
 
@@ -1208,8 +1213,11 @@ input.metadata-input-text:not(.is-empty):has(+ .custom-date:focus-within),
 
 .pp-formatted-value-overlay + .metadata-property-value:not(:focus-within) {
     position: absolute;
-    inset: 0 0 0 var(--metadata-label-width);
     z-index: 0;
+}
+
+.metadata-property .pp-formatted-value-overlay + .metadata-property-value:not(:focus-within) {
+    inset: 0 0 0 var(--metadata-label-width);
 }
 
 .has-property-formatting:not(:focus-within) .metadata-input-number,
@@ -1234,16 +1242,16 @@ input.metadata-input-text:not(.is-empty):has(+ .custom-date:focus-within),
 }
 
 
-.pp-formatted-value-overlay > *,
-.custom-date > * {
+.has-property-formatting .pp-formatted-value-overlay > *,
+.has-custom-date .custom-date > * {
   margin-top: 0;
 	margin-bottom: 0;
   display: inline-block;
 }
 
 
-.pp-formatted-value-overlay > ul,
-.custom-date > ul {
+.markdown-source-view .pp-formatted-value-overlay > ul,
+.markdown-source-view .custom-date > ul {
   padding-inline-start: calc(var(--checkbox-size) * 1.5);
   --checkbox-margin-inline-start: 0;
 }
